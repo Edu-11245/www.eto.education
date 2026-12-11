@@ -1,4 +1,3 @@
-/* بناء صفحات المواد بيتأجل لحد ما المتصفح يفضى (أو لحد أول فتح لصفحة ناقصة) عشان الموقع يفتح بسرعة */
 window.EtoDeferred = window.EtoDeferred || (function () {
   var q = [], done = false, started = false;
   function flush() {
@@ -52,8 +51,6 @@ window.EtoDeferred.add(function () {
       ]
     }
   ];
-
-  /* ---------- أدوات صغيرة ---------- */
   var main = document.querySelector('main');
   if (!main) return;
   var backBtn = document.getElementById('back-to-home-btn');
@@ -63,11 +60,6 @@ window.EtoDeferred.add(function () {
       return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c];
     });
   }
-
-  /* ---------- أسماء الملفات من Google Drive أوتوماتيك ----------
-     - لو حطيت DRIVE_API_KEY، اسم كل ملف بيتسحب من درايف زي ما هو، وبيتخزن في المتصفح.
-     - من غير مفتاح: بيستخدم title اللي في content.js (لو موجود) كاسم احتياطي.
-     - STRIP_EXT = true بيشيل .pdf / .pptx من آخر الاسم. */
   var DRIVE_API_KEY = 'AIzaSyAW-1NjuH9vEf9eB0a_TM8kJEaGOiC86gc';
   var STRIP_EXT = false;
   var NAME_CACHE_KEY = 'eto_drive_names_v1';
@@ -457,8 +449,6 @@ window.EtoDeferred.add(function () {
       window.scrollTo({ top: 0, behavior: 'auto' });
     }
   });
-
-  /* ---------- عارض الملفات: صفحة كاملة لكل ملف (بدل المودال) ---------- */
   var VBTN = 'flex-none rounded-xl bg-gray-100 dark:bg-slate-800 text-slate-700 dark:text-slate-200 hover:bg-gray-200 dark:hover:bg-slate-700 flex items-center justify-center';
   function mkFrame(sec) { var t = sec.querySelector('template[data-frame]'); if (t) { var f = t.content.firstElementChild; t.replaceWith(f); return f; } return sec.querySelector('iframe'); }
   var viewKeys = {}, viewCount = {};
