@@ -222,7 +222,7 @@
                 (on ? '<div class="lg-mini"><i style="width:' + coursePct(L) + '%"></i></div>' : '') +
                 '<div class="lg-go"><span>' + (on ? 'ابدأ الكورس' : 'Coming Soon') + '</span><i class="fa-solid ' + (on ? 'fa-arrow-left' : 'fa-lock') + '"></i></div></div>';
         }).join('');
-        mk('lang', '--a:#e11d48;--b:#f97316').innerHTML =
+        mk('lang', '--a:#e11d48;--b:#f97316').innerHTML = crumbs([['التعليم', 'education'], ['Lang Learning', '']]) +
             hero({ ico: 'fa-language', kicker: 'ETO.EDU • LANG LEARNING', title: 'Lang Learning', text: 'اتعلم لغة جديدة خطوة بخطوة، بنطق صوتي وجمل حقيقية وتمارين سريعة بعد كل درس. اختار اللغة وابدأ من الصفر.', side: '<div class="animate__animated animate__bounceIn">' + chips + '</div>' }) +
             head('الكورسات', 'اختار اللغة', 1) + '<div class="lg-grid">' + cards + '</div>';
     }
@@ -286,7 +286,7 @@
                 '<div class="lg-dict-meaning">' + esc(x.meanings.join(' • ')) + '</div>' +
                 '<div class="lg-dict-meta">' + x.levels.map(function (level) { return '<span class="lg-dict-tag">' + esc(level) + '</span>'; }).join('') + '<span class="lg-dict-tag">' + x.sources.length + ' درس</span>' + sourceBtn + '</div></article>';
         }).join('');
-        mk(pid(L, 'dictionary'), theme(L)).innerHTML = crumbs([['Lang Learning', 'lang'], [L.name, pid(L)], [title, '']]) +
+        mk(pid(L, 'dictionary'), theme(L)).innerHTML = crumbs([['التعليم', 'education'], ['Lang Learning', 'lang'], [L.name, pid(L)], [title, '']]) +
             hero({ ico: 'fa-book-atlas', kicker: kicker, title: title, text: description }) +
             '<section class="lg-dictionary" data-dictionary-root data-l="' + L.id + '" data-active-level="ALL" style="margin-top:20px">' +
             '<div class="lg-stats"><div class="lg-stat"><b>' + entries.length + '</b>مدخل في القاموس</div><div class="lg-stat"><b>' + L.units.length + '</b>وحدة تعليمية</div><div class="lg-stat"><b>' + levelValues.length + '</b>مستوى</div></div>' +
@@ -354,7 +354,7 @@
         } else {
             body = head('خريطة الكورس', L.units.length + ' وحدة', 2) + '<div class="lg-road">' + L.units.map(function (u, i) { return unitCard(L, u, i + 1, i); }).join('') + '</div>';
         }
-        mk(pid(L), theme(L)).innerHTML = crumbs([['Lang Learning', 'lang'], [L.name, '']]) +
+        mk(pid(L), theme(L)).innerHTML = crumbs([['التعليم', 'education'], ['Lang Learning', 'lang'], [L.name, '']]) +
             hero({ ico: 'fa-book-open', kicker: 'COURSE • ' + L.name.toUpperCase() + ' ' + L.level, title: L.title, text: L.intro, extra: stats + cta, side: ring(p) }) +
             tools + learningGuide + body;
     }
@@ -374,7 +374,7 @@
                  : '<button type="button" class="lg-pg" data-go="' + pid(L) + '"><i class="fa-solid fa-arrow-right"></i><span><small>رجوع</small><strong>كل المستويات</strong></span></button>';
         var right = nv && nv.units.some(ready) ? lvlBtn(nv, ' nx', 'fa-arrow-left', 'المستوى الجاي')
                   : '<button type="button" class="lg-pg nx" data-go="' + pid(L) + '"><i class="fa-solid fa-flag-checkered"></i><span><small>خلصت</small><strong>كل المستويات</strong></span></button>';
-        mk(lvlPid(L, g.level), sty(m.a, m.b)).innerHTML = crumbs([['Lang Learning', 'lang'], [L.name, pid(L)], ['المستوى ' + g.level, '']]) +
+        mk(lvlPid(L, g.level), sty(m.a, m.b)).innerHTML = crumbs([['التعليم', 'education'], ['Lang Learning', 'lang'], [L.name, pid(L)], ['المستوى ' + g.level, '']]) +
             hero({ ico: m.ico, kicker: 'LEVEL ' + g.level + ' • ' + L.name.toUpperCase(), title: 'المستوى ' + g.level + ' — ' + m.ar, text: (L.levelDescriptions && L.levelDescriptions[g.level]) || 'تابع الوحدات بالترتيب لتحقيق أهداف المستوى.', extra: stats, side: ring(p) }) +
             head('وحدات المستوى ' + g.level, unitsWord(g.units.length) + ' • امشي بالترتيب', 1) + '<div class="lg-road">' + cards + '</div>' +
             '<div class="lg-pager">' + left + right + '</div>';
@@ -393,7 +393,7 @@
         var allItems = A.items.slice();
         (A.sections || []).forEach(function (section) { allItems = allItems.concat(section.items || []); });
         L.alphabetAudioItems = allItems;
-        mk(pid(L, 'alphabet'), theme(L)).innerHTML = crumbs([['Lang Learning', 'lang'], [L.name, pid(L)], ['الأبجدية', '']]) +
+        mk(pid(L, 'alphabet'), theme(L)).innerHTML = crumbs([['التعليم', 'education'], ['Lang Learning', 'lang'], [L.name, pid(L)], ['الأبجدية', '']]) +
             hero({ ico: 'fa-font', kicker: 'ALPHABET & PRONUNCIATION', title: A.title, text: A.intro || 'دوس على أي حرف تسمع كلمة بتبدأ بيه.' }) +
             head('الأبجدية الأساسية', A.items.length + ' حرفًا أساسيًا', 1) + cards(A.items, 0) + extra;
     }
@@ -411,7 +411,7 @@
         var pager = '<div class="lg-pager">' +
             (prev && ready(prev) ? '<button type="button" class="lg-pg" data-go="' + pid(L, prev) + '"><i class="fa-solid fa-arrow-right"></i><span><small>الوحدة السابقة</small><strong>' + esc(prev.title) + '</strong></span></button>' : '<span></span>') +
             (next && ready(next) ? '<button type="button" class="lg-pg nx" data-go="' + pid(L, next) + '"><i class="fa-solid fa-arrow-left"></i><span><small>الوحدة الجاية</small><strong>' + esc(next.title) + '</strong></span></button>' : '') + '</div>';
-        mk(pid(L, u), theme(L)).innerHTML = crumbs([['Lang Learning', 'lang'], [L.name, pid(L)]].concat(lvlCrumb(L, u), [['الوحدة ' + levelUnitNo(L, u), '']])) +
+        mk(pid(L, u), theme(L)).innerHTML = crumbs([['التعليم', 'education'], ['Lang Learning', 'lang'], [L.name, pid(L)]].concat(lvlCrumb(L, u), [['الوحدة ' + levelUnitNo(L, u), '']])) +
             hero({ ico: u.icon || 'fa-book', kicker: (u.level ? 'LEVEL ' + u.level + ' • ' : '') + 'UNIT ' + levelUnitNo(L, u) + ' • ' + L.name.toUpperCase(), title: u.title, text: u.sub, side: ring(p, 'sm') }) +
             (goals ? head('هدف الوحدة', 'هتبقى تقدر…', 1) + '<ul class="lg-goals lg-in' + an('fadeInUp') + '" style="--i:2">' + goals + '</ul>' : '') +
             head('محتوى الوحدة', 'كل جزء في صفحة لوحده', 2) + '<div class="lg-secs">' + tiles + '</div>' + pager;
@@ -454,7 +454,7 @@
         } else {
             body = '<div class="lg-quiz lg-in' + an('fadeInUp') + '" id="lgq-' + L.id + '-' + u.id + '" ' + ref + '></div>';
         }
-        mk(pid(L, u, s.id), sty(s.a, s.b)).innerHTML = crumbs([['Lang Learning', 'lang'], [L.name, pid(L)]].concat(lvlCrumb(L, u), [['الوحدة ' + uno, pid(L, u)], [s.ar, '']])) +
+        mk(pid(L, u, s.id), sty(s.a, s.b)).innerHTML = crumbs([['التعليم', 'education'], ['Lang Learning', 'lang'], [L.name, pid(L)]].concat(lvlCrumb(L, u), [['الوحدة ' + uno, pid(L, u)], [s.ar, '']])) +
             hero({ ico: s.ico, kicker: (u.level ? 'LEVEL ' + u.level + ' • ' : '') + 'UNIT ' + uno + ' • ' + s.en, title: s.ar + ' — ' + u.title, text: s.d, extra: '<span class="lg-cnt" id="lgc-' + L.id + '-' + u.id + '-' + s.id + '">' + cntText(L, u, s.id) + '</span><br>' + play }) +
             '<div style="margin-top:22px">' + body + '</div>' + secPager(L, u, secs, i);
         if (s.id === 'quiz') quizStart(L, u);
@@ -554,10 +554,18 @@
     }
     function onKey(e) { if ((e.key === 'Enter' || e.key === ' ') && e.target.matches && e.target.matches('.lg-card[data-go],.lg-lvl[data-go]')) { e.preventDefault(); e.target.click(); } }
 
+    /* Pages are built on demand (the first time they are opened) instead of all at startup.
+       LAZY maps a page id (without "page-") to its builder; BUILT remembers what is already in the DOM. */
+    var LAZY = {}, BUILT = {};
+    function lazy(id, L, fn, live) { LAZY[id] = { L: L, fn: fn, live: !!live }; }
+    function ensure(id) {
+        if (BUILT[id]) return true;
+        var e = LAZY[id]; if (!e) return false;
+        BUILT[id] = true; e.fn(); return true;
+    }
     function refresh(L) {
-        renderHub(); renderHome(L); if (L.dictionary) renderDictionary(L);
-        if (multiLevel(L)) groupsOf(L).filter(function (g) { return g.units.some(ready); }).forEach(function (g) { renderLevel(L, g); });
-        L.units.forEach(function (u) { if (ready(u)) renderUnit(L, u); });
+        renderHub();
+        Object.keys(LAZY).forEach(function (id) { var e = LAZY[id]; if (e.L === L && e.live && BUILT[id]) e.fn(); });
     }
     function register(L) {
         L.status = L.status || 'ready'; L.units = L.units || []; L.theme = L.theme || { a: '#e11d48', b: '#f97316' };
@@ -571,13 +579,20 @@
         renderHub();
         ORDER.forEach(function (id) {
             var L = LANGS[id]; if (L.status !== 'ready') return;
-            renderHome(L); if (L.alphabet) renderAlphabet(L); if (L.dictionary) renderDictionary(L);
-            if (multiLevel(L)) groupsOf(L).filter(function (g) { return g.units.some(ready); }).forEach(function (g) { renderLevel(L, g); });
-            L.units.forEach(function (u) { if (!ready(u)) return; renderUnit(L, u); var secs = secsOf(u); secs.forEach(function (s, i) { renderSec(L, u, s, i, secs); }); });
+            lazy(pid(L), L, function () { renderHome(L); }, true);
+            if (L.alphabet) lazy(pid(L, 'alphabet'), L, function () { renderAlphabet(L); });
+            if (L.dictionary) lazy(pid(L, 'dictionary'), L, function () { renderDictionary(L); });
+            if (multiLevel(L)) groupsOf(L).filter(function (g) { return g.units.some(ready); }).forEach(function (g) { lazy(lvlPid(L, g.level), L, function () { renderLevel(L, g); }, true); });
+            L.units.forEach(function (u) {
+                if (!ready(u)) return;
+                lazy(pid(L, u), L, function () { renderUnit(L, u); }, true);
+                var secs = secsOf(u);
+                secs.forEach(function (s, i) { lazy(pid(L, u, s.id), L, function () { renderSec(L, u, s, i, secs); }); });
+            });
         });
         root.addEventListener('click', onClick);
         root.addEventListener('input', onInput);
         root.addEventListener('keydown', onKey);
     }
-    w.EtoLang = { register: register, start: start };
+    w.EtoLang = { register: register, start: start, ensure: ensure };
 })(window, document);

@@ -1,5 +1,5 @@
 
-(function () {
+window.EtoDeferred.add(function () {
   'use strict';
 
   var main = document.querySelector('main');
@@ -63,6 +63,7 @@
     if (m) return html.slice(0, m.index + m[0].length) + js + html.slice(m.index + m[0].length);
     return html.replace(/^(\s*<!doctype[^>]*>)?/i, function (x) { return (x || '') + js; });
   }
+  function mkFrame(sec) { var t = sec.querySelector('template[data-frame]'); if (t) { var f = t.content.firstElementChild; t.replaceWith(f); return f; } return sec.querySelector('iframe'); }
   function addSummaryPage(pid, it, backId) {
     var bank = !!it.bank, noun = bank ? 'بنك الأسئلة' : 'الحل';
     var ttl = bank ? (it.title || 'بنك أسئلة') : 'حل: ' + (it.title || 'واجب');
@@ -87,12 +88,13 @@
             '<div class="flex gap-2"><button type="button" data-sum-retry class="h-10 px-4 rounded-xl bg-blue-600 text-white text-sm font-bold">حاول تاني</button>' +
             '<a href="' + esc(it.solution) + '" target="_blank" rel="noopener noreferrer" class="h-10 px-4 rounded-xl bg-gray-100 dark:bg-slate-800 text-slate-700 dark:text-slate-200 text-sm font-bold flex items-center">افتح الصفحة الأصلية</a></div>' +
           '</div>' +
-          '<iframe title="' + esc(ttl) + '" class="absolute inset-0 w-full h-full border-0 bg-white" sandbox="allow-scripts allow-popups allow-popups-to-escape-sandbox allow-downloads"></iframe>' +
+          '<template data-frame><iframe title="' + esc(ttl) + '" class="absolute inset-0 w-full h-full border-0 bg-white" sandbox="allow-scripts allow-popups allow-popups-to-escape-sandbox allow-downloads"></iframe></template>' +
         '</div>' +
       '</div>';
     main.insertBefore(sec, backBtn || null);
 
-    var frame = sec.querySelector('iframe');
+    var frame = null;
+    function getFrame() { if (!frame) frame = mkFrame(sec); return frame; }
     var loadEl = sec.querySelector('[data-sum-load]');
     var errEl = sec.querySelector('[data-sum-err]');
     var state = 0; /* 0 مش محمل، 1 بيحمل، 2 جاهز */
@@ -105,7 +107,7 @@
       fetch(rawUrl(it.solution), { cache: 'no-cache' })
         .then(function (r) { if (!r.ok) throw new Error(r.status); return r.text(); })
         .then(function (html) {
-          frame.srcdoc = bank ? injectTheme(html, getTheme()) : html;
+          getFrame().srcdoc = bank ? injectTheme(html, getTheme()) : html;
           loadEl.classList.add('hidden');
           state = 2;
         })
@@ -122,7 +124,7 @@
       thBtn.addEventListener('click', function () {
         var t = getTheme() === 'dark' ? 'light' : 'dark';
         setTheme(t); paint();
-        try { frame.contentWindow.postMessage({ etoTheme: t }, '*'); } catch (_) {}
+        try { if (frame) frame.contentWindow.postMessage({ etoTheme: t }, '*'); } catch (_) {}
       });
     }
     sec.querySelector('[data-sum-copy]').addEventListener('click', function () { copyLink(pid, bank ? 'اتنسخ لينك بنك الأسئلة' : null); });
@@ -167,5 +169,5 @@
 
   build();
   var t;
-  new MutationObserver(function () { clearTimeout(t); t = setTimeout(build, 250); }).observe(main, { childList: true, subtree: true });
-})();
+  new MutationObserver(function () { clearTimeout(t); t = setTimeout(build, 250); }).observe(main, { childList: true });
+});

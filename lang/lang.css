@@ -1,6 +1,6 @@
 /* ETO Lang Learning — styles (shared by every language). Needs css/animate.min.css (animate.css 4.1.1). */
 .lg-page{--a:#e11d48;--b:#f97316;--card:#fff;--ink:#0f172a;--mute:#64748b;--line:#e2e8f0;--sub:#f8fafc;--sh:0 8px 24px rgba(15,23,42,.06);color:var(--ink)}
-.dark .lg-page{--card:#111827;--ink:#f8fafc;--mute:#94a3b8;--line:#334155;--sub:#0f172a;--sh:none}
+.dark .lg-page{--card:#131d33;--ink:#f8fafc;--mute:#a3b1c6;--line:#2c3b57;--sub:#0f172a;--sh:0 8px 20px rgba(0,0,0,.35)}
 .lg-page button{font:inherit}
 .lg-page .lg-in{animation-delay:min(calc(var(--i,0)*45ms),360ms)} /* entrance animations now come from animate.css classes added in core.js */
 .lg-page .animate__animated{--animate-duration:.56s;animation-duration:.56s;animation-fill-mode:both}
@@ -268,3 +268,9 @@
 
 @media(max-width:900px){.lg-lvls{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:600px){.lg-lvls{grid-template-columns:1fr}.lg-lvl{padding:18px}.lg-lvl p{min-height:0}}
+
+/* ===== أداء: بدون أنيميشن لا نهائي للزينة، ورسم الكروت اللي برّه الشاشة بيتأجل ===== */
+.lg-hero:before,.lg-hero:after,.lg-float,.lg-btn.cta:after{animation:none!important}
+.lg-float,.lg-kicker,.lg-stat{-webkit-backdrop-filter:none;backdrop-filter:none}
+#lang-root .lg-word,#lang-root .lg-dict-item,#lang-root .lg-line,#lang-root .lg-note,#lang-root .lg-letter{content-visibility:auto;contain-intrinsic-size:auto 96px}
+@media (prefers-reduced-motion:reduce){.lg-page *,.lg-page *:before,.lg-page *:after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}}

@@ -16,7 +16,7 @@
 
             overlay = document.createElement('div');
             overlay.id = 'eto-direct-chat';
-            overlay.style.cssText = 'position:fixed;inset:0;z-index:2147483000;background:rgba(248,250,252,.92);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);display:flex;';
+            overlay.style.cssText = 'position:fixed;inset:0;z-index:2147483000;background:rgba(248,250,252,.98);display:flex;';
 
             const frame = document.createElement('iframe');
             frame.src = './Robot/robot-chat.html';
@@ -115,13 +115,21 @@
             if (e.origin === location.origin && e.data === 'eto-tool-close') closeEduTool();
         });
 
+        // صفحات اللغات بتتبني أول مرة تتفتح (بدل ما تتبني كلها مع تحميل الموقع)
+        function pageEl(id) {
+            if (/^lang(-|$)/.test(id) && window.EtoLang && typeof window.EtoLang.ensure === 'function') window.EtoLang.ensure(id);
+            var el = document.getElementById('page-' + id);
+            if (!el && window.EtoDeferred && window.EtoDeferred.pending()) { window.EtoDeferred.flush(); el = document.getElementById('page-' + id); }
+            return el;
+        }
+
         function navigate(pageId, addHistory = true) {
             if (pageId === 'assistant') {
                 openAssistantChat();
                 return;
             }
 
-            const target = document.getElementById('page-' + pageId);
+            const target = pageEl(pageId);
             if (!target) return;
             const toolPageIds = new Set([
                 'extra-tools', 'pdf-tools', 'audio-tools', 'edu-tools', 'exam-tools', 'study-tools', 'calc-tools', 'tool-view',
@@ -131,7 +139,7 @@
                 'convert', 'text', 'pdf-to-word', 'ppt-pdf', 'reader', 'watermark', 'reorder', 'protect',
                 'grades', 'certificate', 'templates', 'template-settings', 'answers-key',
                 'exam-maker', 'percentage', 'pomodoro', 'teacher', 'photos', 'photos-download',
-                'islamic', 'programming', 'python', 'python-course', 'python-day', 'python-lesson', 'python-libs', 'python-mindmap', 'python-pc'
+                'islamic', 'your-pc'
             ]);
             document.body.classList.toggle('eto-hide-robot', toolPageIds.has(pageId));
 
@@ -142,7 +150,7 @@
                 if (last !== currentPageId) navigationStack.push(currentPageId);
             }
 
-            if (hookPageId === 'python-pc' && pageId !== 'python-pc' && typeof window.unloadPythonPC === 'function') window.unloadPythonPC();
+            if (hookPageId === 'your-pc' && pageId !== 'your-pc' && typeof window.unloadYourPc === 'function') window.unloadYourPc();
             document.querySelectorAll('.page-section').forEach(sec => sec.classList.add('hidden'));
             target.classList.remove('hidden');
             if (pageId !== 'tool-view') unloadEduToolFrame();
@@ -175,14 +183,7 @@
             schedule: 'fitScheduleZoom',
             certificate: 'certFitStage',
             calculator: 'initEtoCalculator',
-            programming: 'loadProgrammingPage',
-            python: 'loadPythonPage',
-            'python-course': 'loadPythonCourse',
-            'python-day': 'loadPythonDay',
-            'python-lesson': 'loadPythonLesson',
-            'python-libs': 'loadPythonLibs',
-            'python-mindmap': 'loadPythonMindmap',
-            'python-pc': 'loadPythonPC'
+            'your-pc': 'loadYourPc'
         };
         function runPageHooks(pageId) {
             const fn = window[PAGE_HOOKS[pageId]];
@@ -192,10 +193,8 @@
         // صفحات الأقسام الفرعية للأدوات: الرجوع منها يروح لصفحة الأدوات (حتى لو اتفتحت من لينك مباشر أو Refresh)
         const TOOLS_SUBPAGES = new Set(['pdf-tools', 'audio-tools', 'edu-tools', 'exam-tools', 'study-tools', 'calc-tools']);
         function baseStackFor(pageId) {
-            if (pageId === 'python') return ['portal', 'programming'];
-            if (pageId === 'python-day') return ['portal', 'programming', 'python', 'python-course'];
-            if (pageId === 'python-lesson') return ['portal', 'programming', 'python', 'python-course', 'python-day'];
-            if (/^python-/.test(pageId)) return ['portal', 'programming', 'python'];
+            if (pageId === 'lang') return ['portal', 'education'];
+            if (/^lang-/.test(pageId)) return ['portal', 'education', 'lang'];
             return TOOLS_SUBPAGES.has(pageId) ? ['portal', 'extra-tools'] : ['portal'];
         }
 
@@ -214,7 +213,7 @@
             const toolRoute = parseToolHash();
             if (toolRoute) { navigationStack = ['portal']; openEduTool(toolRoute.id, toolRoute.inner, 'pop'); return; }
             const pageId = event.state?.page || (location.hash ? location.hash.slice(1) : 'portal');
-            if (!document.getElementById('page-' + pageId)) return;
+            if (!pageEl(pageId)) return;
             currentPageId = pageId;
             navigationStarted = pageId !== 'portal';
             navigationStack = baseStackFor(pageId);
@@ -225,7 +224,7 @@
         if (initialToolRoute) {
             navigationStack = ['portal'];
             openEduTool(initialToolRoute.id, initialToolRoute.inner, 'load');
-        } else if (location.hash && document.getElementById('page-' + location.hash.slice(1))) {
+        } else if (location.hash && pageEl(location.hash.slice(1))) {
             currentPageId = location.hash.slice(1);
             navigationStarted = currentPageId !== 'portal';
             navigationStack = baseStackFor(currentPageId);

@@ -1,5 +1,5 @@
 
-(function () {
+window.EtoDeferred.add(function () {
   'use strict';
 
   var main = document.querySelector('main');
@@ -48,6 +48,7 @@
       try { document.execCommand('copy'); } catch (_) {} ta.remove(); done();
     }
   }
+  function mkFrame(sec) { var t = sec.querySelector('template[data-frame]'); if (t) { var f = t.content.firstElementChild; t.replaceWith(f); return f; } return sec.querySelector('iframe'); }
   function addSummaryPage(pid, it, backId) {
     var sec = document.createElement('section');
     sec.id = 'page-' + pid;
@@ -69,12 +70,13 @@
             '<div class="flex gap-2"><button type="button" data-sum-retry class="h-10 px-4 rounded-xl bg-blue-600 text-white text-sm font-bold">حاول تاني</button>' +
             '<a href="' + esc(it.url) + '" target="_blank" rel="noopener noreferrer" class="h-10 px-4 rounded-xl bg-gray-100 dark:bg-slate-800 text-slate-700 dark:text-slate-200 text-sm font-bold flex items-center">افتح الملف الأصلي</a></div>' +
           '</div>' +
-          '<iframe title="' + esc(it.title || 'ملخص') + '" class="absolute inset-0 w-full h-full border-0 bg-white" sandbox="allow-scripts allow-popups allow-popups-to-escape-sandbox allow-downloads"></iframe>' +
+          '<template data-frame><iframe title="' + esc(it.title || 'ملخص') + '" class="absolute inset-0 w-full h-full border-0 bg-white" sandbox="allow-scripts allow-popups allow-popups-to-escape-sandbox allow-downloads"></iframe></template>' +
         '</div>' +
       '</div>';
     main.insertBefore(sec, backBtn || null);
 
-    var frame = sec.querySelector('iframe');
+    var frame = null;
+    function getFrame() { if (!frame) frame = mkFrame(sec); return frame; }
     var loadEl = sec.querySelector('[data-sum-load]');
     var errEl = sec.querySelector('[data-sum-err]');
     var state = 0; /* 0 مش محمل، 1 بيحمل، 2 جاهز */
@@ -87,7 +89,7 @@
       fetch(rawUrl(it.url), { cache: 'no-cache' })
         .then(function (r) { if (!r.ok) throw new Error(r.status); return r.text(); })
         .then(function (html) {
-          frame.srcdoc = html;
+          getFrame().srcdoc = html;
           loadEl.classList.add('hidden');
           state = 2;
         })
@@ -152,4 +154,4 @@
   }
 
   build();
-})();
+});

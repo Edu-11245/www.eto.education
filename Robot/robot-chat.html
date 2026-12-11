@@ -1079,8 +1079,14 @@
   var typingAudio = null;
 
   try{
-    typingAudio = new Audio('Bot_Data/Audio/typing.wav');
+    typingAudio = new Audio('Bot_Data/Audio/Typing.wav');
     typingAudio.preload = 'auto';
+    // GitHub Pages حساس لحالة الحروف: لو الملف مرفوع باسم typing.wav جرّبه
+    typingAudio.addEventListener('error', function(){
+      if(typingAudio && typingAudio.src.indexOf('Typing.wav') > -1){
+        typingAudio.src = 'Bot_Data/Audio/typing.wav';
+      }
+    }, {once:true});
   }catch(e){
     typingAudio = null;
   }
@@ -1617,35 +1623,6 @@
     },
 
     {
-      ids:['summaries'],
-      patterns:[
-        'ملخص',
-        'ملخصات',
-        'مذكرة',
-        'مذكرات',
-        'مراجعة',
-        'ملخص pdf',
-        'study notes',
-        'summaries'
-      ]
-    },
-
-    {
-      ids:['exams'],
-      patterns:[
-        'امتحان جاهز',
-        'امتحانات جاهزة',
-        'اختبار جاهز',
-        'نماذج امتحانات',
-        'عايز امتحان احله',
-        'محتاج امتحان',
-        'practice exam',
-        'mock exam',
-        'practice test'
-      ]
-    },
-
-    {
       ids:['schedule'],
       patterns:[
         'جدول مذاكرة',
@@ -1830,14 +1807,6 @@
         'لينك',
         'رابط',
         'اونلاين'
-      ],
-
-      'exams':[
-        'احل',
-        'جاهز',
-        'تحميل',
-        'نماذج',
-        'مراجعة'
       ],
 
       'grades':[
@@ -2263,10 +2232,6 @@
     {
       label:'كشف درجات',
       query:'عايز اعمل كشف درجات للطلاب'
-    },
-    {
-      label:'ملخصات',
-      query:'عايز الاقي ملخص للمادة'
     },
     {
       label:'امتحانات',

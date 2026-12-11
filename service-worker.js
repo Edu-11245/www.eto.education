@@ -1,24 +1,22 @@
-const CACHE_NAME = 'ETO-v40';   
+const CACHE_NAME = 'ETO-v50';
 
 const APP_SHELL = [
     './',
     './index.html',
-    './dark.css',
+    './css/dark.css?v=3',
     './manifest.json'
 ];
 
 const EXTRA_SHELL = [
-    './css/main.css?v=5',
-    './css/courses.css',
+    './css/main.css?v=9',
+    './css/courses.css?v=4',
+    './css/home.css?v=3',
+    './css/tailwind.css?v=1',
     './css/fontawesome.min.css',
-    './js/main.js?v=4',
-    './courses/courses.js?v=8',
-    './courses/summaries.js?v=5'
+    './courses/courses.js?v=7',
+    './courses/summaries.js?v=4',
+    './js/core/home-fx.js?v=2'
 ];
-
-const SCOPE = new URL('./', self.location).href;             
-const isHome = (url) => url.href.split(/[?#]/)[0] === SCOPE ||
-                        url.href.split(/[?#]/)[0] === SCOPE + 'index.html';
 self.addEventListener('install', (event) => {
     event.waitUntil(
         caches.open(CACHE_NAME)
@@ -28,45 +26,85 @@ self.addEventListener('install', (event) => {
             .then(() => self.skipWaiting())
     );
 });
+
 self.addEventListener('activate', (event) => {
     event.waitUntil(
-        caches.keys()
-            .then((names) => Promise.all(names.filter((n) => n !== CACHE_NAME).map((n) => caches.delete(n))))
-            .then(() => self.clients.claim())
+        caches.keys().then((cacheNames) => {
+            return Promise.all(
+                cacheNames
+                    .filter((name) => name !== CACHE_NAME)
+                    .map((name) => caches.delete(name))
+            );
+        }).then(() => self.clients.claim())
     );
 });
-function networkFirst(request, cacheKey) {
-    return fetch(request)
-        .then((res) => {
-            if (res && res.ok && res.type !== 'opaque') {
-                const copy = res.clone();
-                caches.open(CACHE_NAME).then((c) => c.put(cacheKey || request, copy));
-            }
-            return res;
-        })
-        .catch(() => caches.match(cacheKey || request).then((r) => r || Response.error()));
-}
-function cacheFirst(request) {
-    return caches.match(request).then((cached) => cached || fetch(request).then((res) => {
-        if (res && res.status === 200 && res.type !== 'opaque') {
-            const copy = res.clone();
-            caches.open(CACHE_NAME).then((c) => c.put(request, copy));
-        }
-        return res;
-    }));
-}
+
 self.addEventListener('fetch', (event) => {
-    const req = event.request;
-    if (req.method !== 'GET' || req.headers.has('range')) return;
-    const url = new URL(req.url);
-    if (url.origin !== self.location.origin) return;
-    if (req.mode === 'navigate' || req.destination === 'document' || req.destination === 'iframe') {
-        event.respondWith(networkFirst(req, isHome(url) ? './index.html' : undefined));
+    if (event.request.method !== 'GET') return;
+
+    const requestUrl = new URL(event.request.url);
+    if (requestUrl.origin !== self.location.origin) return;
+
+    const isNavigation = event.request.mode === 'navigate' ||
+        (event.request.destination === 'document');
+
+    if (isNavigation) {
+        const networkUpdate = fetch(event.request)
+            .then((networkResponse) => {
+                if (networkResponse && networkResponse.ok) {
+                    const responseClone = networkResponse.clone();
+
+                    return caches.open(CACHE_NAME).then((cache) => {
+                        return cache.put('./index.html', responseClone)
+                            .then(() => networkResponse);
+                    });
+                }
+
+                return networkResponse;
+            })
+            .catch(() => null);
+
+        event.waitUntil(networkUpdate.then(() => undefined));
+
+        event.respondWith(
+            caches.match('./index.html').then((cachedResponse) => {
+                if (cachedResponse) {
+                    return cachedResponse;
+                }
+
+                return networkUpdate.then((networkResponse) => {
+                    return networkResponse || caches.match('./index.html');
+                });
+            })
+        );
         return;
     }
-    if (/\.(js|css|json|html|srt|txt)$/i.test(url.pathname)) {
-        event.respondWith(networkFirst(req));
-        return;
-    }
-    event.respondWith(cacheFirst(req));
+
+    event.respondWith(
+        caches.match(event.request).then((cachedResponse) => {
+            if (cachedResponse) {
+                return cachedResponse;
+            }
+
+            return fetch(event.request)
+                .then((networkResponse) => {
+                    if (
+                        networkResponse &&
+                        networkResponse.status === 200 &&
+                        networkResponse.type !== 'opaque'
+                    ) {
+                        const responseClone = networkResponse.clone();
+
+                        caches.open(CACHE_NAME).then((cache) => {
+                            cache.put(event.request, responseClone);
+                        });
+                    }
+
+                    return networkResponse;
+                })
+                .catch(() => {
+                    return caches.match('./index.html');
+                });
+        })
+    );
 });

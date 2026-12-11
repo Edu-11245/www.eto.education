@@ -1,5 +1,19 @@
+/* بناء صفحات المواد بيتأجل لحد ما المتصفح يفضى (أو لحد أول فتح لصفحة ناقصة) عشان الموقع يفتح بسرعة */
+window.EtoDeferred = window.EtoDeferred || (function () {
+  var q = [], done = false, started = false;
+  function flush() {
+    if (done) return; done = true;
+    var f; while ((f = q.shift())) { try { f(); } catch (e) { if (window.console) console.error(e); } }
+  }
+  function start() {
+    if (started) return; started = true;
+    if ('requestIdleCallback' in window) requestIdleCallback(flush, { timeout: 1500 }); else setTimeout(flush, 600);
+  }
+  if (document.readyState === 'complete') start(); else window.addEventListener('load', start);
+  return { add: function (f) { if (done) f(); else q.push(f); }, flush: flush, pending: function () { return !done; } };
+})();
 
-(function () {
+window.EtoDeferred.add(function () {
   'use strict';
 
   var FACULTIES = [
@@ -102,7 +116,7 @@
   function theme(c, c2) {
     return '--c:' + c + ';--c2:' + c2 + ';--cs:' + rgba(c, 0.14);
   }
-  function delay(i) { return 'animation-delay:' + (i * 70) + 'ms'; }
+  function delay(i) { return 'animation-delay:' + (Math.min(i, 8) * 50) + 'ms'; }
   function link(id, cls, style, inner) {
     return '<a href="#' + id + '" data-go="' + id + '" class="' + cls + '" style="' + style + '">' + inner + '</a>';
   }
@@ -446,6 +460,7 @@
 
   /* ---------- عارض الملفات: صفحة كاملة لكل ملف (بدل المودال) ---------- */
   var VBTN = 'flex-none rounded-xl bg-gray-100 dark:bg-slate-800 text-slate-700 dark:text-slate-200 hover:bg-gray-200 dark:hover:bg-slate-700 flex items-center justify-center';
+  function mkFrame(sec) { var t = sec.querySelector('template[data-frame]'); if (t) { var f = t.content.firstElementChild; t.replaceWith(f); return f; } return sec.querySelector('iframe'); }
   var viewKeys = {}, viewCount = {};
   function buildViewPages() {
     document.querySelectorAll('.cs-page a.cs-item[data-view]').forEach(function (a) {
@@ -476,14 +491,17 @@
               '<a href="#portal" data-go="portal" aria-label="الرئيسية" class="w-10 h-10 ' + VBTN + '"><i class="fa-solid fa-house"></i></a>' +
             '</div>' +
             '<div class="relative flex-1 min-h-0">' +
-              '<iframe title="' + esc(title) + '" class="absolute inset-0 w-full h-full border-0 bg-white" allow="autoplay; fullscreen" allowfullscreen referrerpolicy="no-referrer"></iframe>' +
+              '<template data-frame><iframe title="' + esc(title) + '" class="absolute inset-0 w-full h-full border-0 bg-white" allow="autoplay; fullscreen" allowfullscreen referrerpolicy="no-referrer"></iframe></template>' +
               '<div data-v-load class="absolute inset-0 flex flex-col items-center justify-center gap-3 bg-white dark:bg-slate-900 text-slate-500 dark:text-slate-300 font-bold" style="pointer-events:none"><i class="fa-solid fa-circle-notch fa-spin text-3xl"></i><span>جاري تحميل الملف...</span></div>' +
             '</div>' +
           '</div>';
         main.insertBefore(sec, backBtn || null);
         (function (sec, embed) {
-          var frame = sec.querySelector('iframe'), loadEl = sec.querySelector('[data-v-load]'), timer = null, on = false;
-          frame.addEventListener('load', function () { if (on) loadEl.classList.add('hidden'); });
+          var frame = null, loadEl = sec.querySelector('[data-v-load]'), timer = null, on = false;
+          function getFrame() {
+            if (!frame) { frame = mkFrame(sec); frame.addEventListener('load', function () { if (on) loadEl.classList.add('hidden'); }); }
+            return frame;
+          }
           new MutationObserver(function () {
             var shown = !sec.classList.contains('hidden');
             if (shown === on) return;
@@ -492,11 +510,11 @@
             if (shown) {
               document.documentElement.style.overflow = 'hidden';
               loadEl.classList.remove('hidden');
-              frame.src = embed;
+              getFrame().src = embed;
               timer = setTimeout(function () { loadEl.classList.add('hidden'); }, 15000);
             } else {
               document.documentElement.style.overflow = '';
-              frame.src = 'about:blank';
+              if (frame) frame.src = 'about:blank';
             }
           }).observe(sec, { attributes: true, attributeFilter: ['class'] });
         })(sec, embed);
@@ -511,4 +529,4 @@
   resolveDriveNames();
   syncRobot();
   window.EtoCourses = { faculties: FACULTIES };
-})();
+});

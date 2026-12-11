@@ -79,7 +79,18 @@
     function clamp(value,min,max){
         return Math.min(Math.max(value,min),max);
     }
+    let safeZoneCache = { time: -1e9, value: null };
+
     function getBackButtonSafeZone(){
+
+        // يُحسب كل 300ms فقط: القراءة كل frame كانت تجبر المتصفح على إعادة layout
+        const now = performance.now();
+
+        if(now - safeZoneCache.time < 300){
+            return safeZoneCache.value;
+        }
+
+        safeZoneCache.time = now;
 
         const backBtn = document.getElementById('back-to-home-btn');
 
@@ -87,15 +98,18 @@
             !backBtn ||
             backBtn.classList.contains('hidden')
         ){
+            safeZoneCache.value = null;
             return null;
         }
 
         const rect = backBtn.getBoundingClientRect();
 
-        return {
+        safeZoneCache.value = {
             left: rect.left - 18,
             right: rect.right + 18
         };
+
+        return safeZoneCache.value;
     }
     function updatePathSafeZone(){
 
@@ -105,10 +119,14 @@
 
         if(!safeZone){
 
-            state.pathLine.style.background =
-                'linear-gradient(90deg,#1d4ed8,#2563eb,#1d4ed8)';
+            if(state.pathLineKey !== 'none'){
+                state.pathLineKey = 'none';
 
-            state.pathLine.style.opacity = '0.9';
+                state.pathLine.style.background =
+                    'linear-gradient(90deg,#1d4ed8,#2563eb,#1d4ed8)';
+
+                state.pathLine.style.opacity = '0.9';
+            }
 
             return;
         }
@@ -126,6 +144,12 @@
 
         const rightPct =
             (right / width) * 100;
+
+        const lineKey = `${leftPct.toFixed(2)}|${rightPct.toFixed(2)}`;
+
+        if(state.pathLineKey === lineKey) return;
+
+        state.pathLineKey = lineKey;
 
         state.pathLine.style.background =
             `linear-gradient(
@@ -282,7 +306,7 @@
 
         sprite.style.setProperty(
             '--eto-robot-sheet',
-            `url("${ROBOT_CONFIG.sheet}")`
+            `url("${new URL(ROBOT_CONFIG.sheet, document.baseURI).href}")`
         );
 
         sprite.style.transformOrigin = 'center center';
@@ -430,9 +454,12 @@
         state.thought = thought;
     }
 
-    function updateThoughtPosition(){
+    function updateThoughtPosition(force){
 
         if(!state.root || !state.thought) return;
+
+        // الفقاعة مخفية غالبًا: لا نقرأ الأبعاد ولا نكتب style كل frame
+        if(!force && !state.thought.classList.contains('show')) return;
 
         const rect = state.root.getBoundingClientRect();
         const bubble = state.thought.getBoundingClientRect();
@@ -450,11 +477,17 @@
                 10
             );
 
-        state.thought.style.left =
-            `${Math.round(left)}px`;
+        const L = `${Math.round(left)}px`;
+        const T = `${Math.round(top)}px`;
 
-        state.thought.style.top =
-            `${Math.round(top)}px`;
+        // اكتب فقط عند التغيير الفعلي
+        if(state.thought.style.left !== L){
+            state.thought.style.left = L;
+        }
+
+        if(state.thought.style.top !== T){
+            state.thought.style.top = T;
+        }
     }
 
 
@@ -473,7 +506,7 @@
                 return;
             }
 
-            updateThoughtPosition();
+            updateThoughtPosition(true);
             const thoughtMessages = [
                 'محتاج حاجة؟',
                 'محتاج مساعدة؟',
@@ -493,6 +526,7 @@
             state.thought.firstChild.textContent =
                 randomMessage + ' ';
             state.thought.classList.add('show');
+            updateThoughtPosition(true);
 
             clearTimeout(state.thoughtHideTimer);
 
@@ -531,11 +565,21 @@
 
         if(state.sprite){
 
-            state.sprite.style.backgroundSize =
+            const bgSize =
                 `${size * ROBOT_CONFIG.frameCols}px ${size * ROBOT_CONFIG.frameRows}px`;
 
-            state.sprite.style.backgroundPosition =
+            const bgPos =
                 `${-col * size}px ${-row * size}px`;
+
+            if(state.spriteSizeKey !== bgSize){
+                state.spriteSizeKey = bgSize;
+                state.sprite.style.backgroundSize = bgSize;
+            }
+
+            if(state.spritePosKey !== bgPos){
+                state.spritePosKey = bgPos;
+                state.sprite.style.backgroundPosition = bgPos;
+            }
         }
     }
 
@@ -623,8 +667,12 @@
             }
         }
 
-        state.root.style.left =
-            `${Math.round(state.x)}px`;
+        const leftPx = `${Math.round(state.x)}px`;
+
+        if(state.leftKey !== leftPx){
+            state.leftKey = leftPx;
+            state.root.style.left = leftPx;
+        }
 
         updatePathSafeZone();
         updateThoughtPosition();
