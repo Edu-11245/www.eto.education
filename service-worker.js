@@ -9,13 +9,13 @@ const APP_SHELL = [
 
 const EXTRA_SHELL = [
     './css/main.css?v=9',
-    './css/courses.css?v=4',
+    './css/courses.css?v=5',
     './css/home.css?v=3',
     './css/tailwind.css?v=1',
     './css/fontawesome.min.css',
-    './courses/courses.js?v=7',
+    './courses/courses.js?v=8',
     './courses/summaries.js?v=4',
-    './js/core/home-fx.js?v=2'
+    './js/core/home-fx.js?v=3'
 ];
 self.addEventListener('install', (event) => {
     event.waitUntil(
