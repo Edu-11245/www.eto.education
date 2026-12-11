@@ -1,25 +1,16 @@
-/* =====================================================================
-   ETO.Edu  |  PowerPoint <-> PDF
-   - PPTX -> PDF : قارئ PPTX مكتوب من الصفر (بدون سيرفر) بيرسم السلايدات
-                   بنفس الخطوط والألوان والأشكال والصور والجداول والرسومات البيانية
-   - PDF -> PPTX : كل صفحة بتتحول لسلايد بنفس مقاس الصفحة
-   كل حاجة بتحصل على جهاز المستخدم.
-   ===================================================================== */
+
 (function () {
 'use strict';
 if (window.__etoPptPdf) return;
 window.__etoPptPdf = true;
-
 const $ = id => document.getElementById(id);
-const PX = 1 / 9525;            // EMU -> px (96dpi)
-const PT = 96 / 72;             // pt  -> px
+const PX = 1 / 9525;
+const PT = 96 / 72;
 const NS_R = 'http://schemas.openxmlformats.org/officeDocument/2006/relationships';
 const esc = s => String(s == null ? '' : s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
 const clamp = (v, a, b) => Math.min(b, Math.max(a, v));
 let uid = 0;
 const nextId = p => (p || 'pp') + (++uid);
-
-/* ------------------------------ XML helpers ------------------------------ */
 const kids = (el, n) => el ? Array.from(el.children).filter(c => c.localName === n) : [];
 const kid = (el, n) => el ? (Array.from(el.children).find(c => c.localName === n) || null) : null;
 const dig = (el, ...names) => { let c = el; for (const n of names) { c = kid(c, n); if (!c) return null; } return c; };
@@ -29,8 +20,6 @@ const relId = (el, n) => el ? (el.getAttributeNS(NS_R, n || 'id') || el.getAttri
 const findAll = (root, n) => root ? Array.from(root.getElementsByTagNameNS('*', n)) : [];
 const findOne = (root, n) => root ? (root.getElementsByTagNameNS('*', n)[0] || null) : null;
 const parseXml = txt => new DOMParser().parseFromString(txt, 'application/xml');
-
-/* ------------------------------ ZIP reader ------------------------------ */
 async function readZip(buf) {
   const u8 = new Uint8Array(buf), dv = new DataView(buf), dec = new TextDecoder();
   let eocd = -1;
@@ -78,12 +67,10 @@ async function readZip(buf) {
       cache.set(n, doc);
       return doc;
     },
-    // قراءة نص خام (أول max حرف) من غير parse ومن غير كاش — للفحص الخفيف
     async text(n, max) { const d = await get(n); return d ? dec.decode(max ? d.subarray(0, max) : d) : null; },
     drop(n) { cache.delete(n); }
   };
 }
-// لو المتصفح قديم ومعندوش DecompressionStream بنستخدم JSZip لو موجودة
 async function openPackage(buf) {
   if (typeof DecompressionStream === 'undefined' && window.JSZip) {
     const z = await window.JSZip.loadAsync(buf), cache = new Map(), dec = new TextDecoder();
@@ -97,7 +84,6 @@ async function openPackage(buf) {
   }
   return readZip(buf);
 }
-
 function resolvePath(base, target) {
   if (!target) return null;
   if (/^[a-z]+:/i.test(target)) return null;
@@ -123,8 +109,6 @@ async function readRels(pkg, partPath) {
   });
   return map;
 }
-
-/* ------------------------------ Colors ------------------------------ */
 const PRST = { black: '000000', white: 'ffffff', red: 'ff0000', green: '008000', blue: '0000ff', yellow: 'ffff00', gray: '808080', grey: '808080', orange: 'ffa500', purple: '800080', pink: 'ffc0cb', brown: 'a52a2a', cyan: '00ffff', magenta: 'ff00ff', darkBlue: '00008b', darkRed: '8b0000', darkGreen: '006400', lightGray: 'd3d3d3', dkGray: 'a9a9a9', ltGray: 'd3d3d3' };
 const hex2rgb = h => { h = (h || '000000').replace('#', ''); if (h.length === 3) h = h.split('').map(x => x + x).join(''); return { r: parseInt(h.substr(0, 2), 16) || 0, g: parseInt(h.substr(2, 2), 16) || 0, b: parseInt(h.substr(4, 2), 16) || 0, a: 1 }; };
 function rgb2hsl({ r, g, b }) {
@@ -149,7 +133,6 @@ function cssColor(c) {
 }
 const COLOR_TAGS = ['srgbClr', 'schemeClr', 'sysClr', 'prstClr', 'hslClr', 'scrgbClr'];
 function colorChild(parent) { return parent ? Array.from(parent.children).find(c => COLOR_TAGS.includes(c.localName)) || null : null; }
-
 function resolveColor(el, ctx) {
   if (!el) return null;
   let c;
@@ -196,8 +179,6 @@ function resolveColor(el, ctx) {
   }
   return c;
 }
-
-/* ------------------------------ Theme ------------------------------ */
 function parseTheme(doc) {
   const th = { colors: {}, fonts: { major: {}, minor: {} }, fill: [], bgFill: [], ln: [] };
   if (!doc) return th;
@@ -220,9 +201,6 @@ function parseTheme(doc) {
   }
   return th;
 }
-
-/* ------------------------------ Fills ------------------------------ */
-// بيرجع: {type:'none'|'solid'|'grad'|'blip'} أو null لو مفيش تحديد
 function readFill(parent, ctx) {
   if (!parent) return null;
   for (const ch of Array.from(parent.children)) {
@@ -244,7 +222,6 @@ function readFill(parent, ctx) {
   }
   return null;
 }
-// ستايل مرجعي (fillRef) من الثيم
 function themeFill(idx, color, ctx, isBg) {
   const lst = isBg ? ctx.theme.bgFill : ctx.theme.fill;
   const i = isBg ? idx - 1001 : idx - 1;
@@ -255,8 +232,6 @@ function themeFill(idx, color, ctx, isBg) {
   const f = readFill(holder, c2);
   return f;
 }
-
-/* ------------------------------ Text property bags ------------------------------ */
 const BU_KEYS = ['buNone', 'buChar', 'buAutoNum', 'buBlip'];
 function readRPr(el, ctx) {
   const b = {};
@@ -311,7 +286,6 @@ function mergeP(a, b) {
   out.defRPr = Object.assign({}, a.defRPr || {}, b.defRPr || {});
   return out;
 }
-// lstStyle أو txStyles/titleStyle ... => مصفوفة [lvl0..lvl8]
 function readListStyle(el, ctx) {
   const out = new Array(9).fill(null);
   if (!el) return out;
@@ -322,8 +296,6 @@ function readListStyle(el, ctx) {
   }
   return out;
 }
-
-/* ------------------------------ Fonts ------------------------------ */
 const SERIF_RE = /times|georgia|garamond|cambria|palatino|book antiqua|bookman|century|minion|serif(?!.*sans)|naskh|amiri|traditional arabic|simplified arabic|scheherazade|noto naskh/i;
 const MONO_RE = /courier|consolas|mono|lucida console|menlo/i;
 function fontStack(run, ctx, kindAr) {
@@ -355,8 +327,6 @@ function fontStack(run, ctx, kindAr) {
   return mapped.join(',') + ',' + arFallback + ',' + generic;
 }
 const AR_RE = /[\u0590-\u08FF\uFB1D-\uFDFF\uFE70-\uFEFF]/;
-
-/* ------------------------------ Numbering ------------------------------ */
 function toRoman(n) { const m = [[1000, 'M'], [900, 'CM'], [500, 'D'], [400, 'CD'], [100, 'C'], [90, 'XC'], [50, 'L'], [40, 'XL'], [10, 'X'], [9, 'IX'], [5, 'V'], [4, 'IV'], [1, 'I']]; let s = ''; m.forEach(([v, r]) => { while (n >= v) { s += r; n -= v; } }); return s; }
 function toAlpha(n) { let s = ''; while (n > 0) { n--; s = String.fromCharCode(65 + n % 26) + s; n = Math.floor(n / 26); } return s; }
 function formatAutoNum(type, n) {
@@ -369,15 +339,12 @@ function formatAutoNum(type, n) {
   if (/Plain$/.test(t)) return core;
   return core + '.';
 }
-
-/* ------------------------------ Text body -> DOM ------------------------------ */
 function spacingPx(sp, fontPx) {
   if (!sp) return 0;
   if (sp.pts != null) return sp.pts * PT;
   if (sp.pct != null) return sp.pct * fontPx * 1.2;
   return 0;
 }
-// opts: {chain:[listStyle...], bodyPr:{...}, ctx, defColor, slideNo, isFirstFit}
 function buildTextBox(txBody, w, h, opts) {
   const ctx = opts.ctx;
   const bp = opts.bodyPr || {};
@@ -398,7 +365,6 @@ function buildTextBox(txBody, w, h, opts) {
   const lnRed = bp.lnSpcReduction || 0;
   box.style.setProperty('--fs', fontScale);
   if (bp.autofit) box.setAttribute('data-autofit', '1');
-
   const counters = new Array(9).fill(0);
   let prevAuto = new Array(9).fill(false);
   let first = true;
@@ -416,8 +382,6 @@ function buildTextBox(txBody, w, h, opts) {
     const endRPr = readRPr(kid(p, 'endParaRPr'), ctx);
     const baseSz = (endRPr.sz || defR.sz || 18);
     const basePx = baseSz * PT;
-
-    // runs
     let html = '';
     let hasText = false, firstRunStyle = null, firstRunPx = basePx;
     const kidsEls = Array.from(p.children);
@@ -450,8 +414,6 @@ function buildTextBox(txBody, w, h, opts) {
       hasText = true;
       html += `<span style="${st}"${href ? ` data-href="${esc(href)}"` : ''}>${esc(text)}</span>`;
     });
-
-    // bullet
     let bullet = '';
     const marL = (bag.marL || 0) * PX, indent = (bag.indent || 0) * PX;
     let showBullet = hasText && !bag.buNone && (bag.buChar || bag.buAutoNum);
@@ -474,8 +436,6 @@ function buildTextBox(txBody, w, h, opts) {
       if (hasText) prevAuto[lvl] = false;
       for (let k = lvl; k < 9; k++) { prevAuto[k] = false; counters[k] = 0; }
     }
-
-    // spacing
     let lh = 1.2;
     if (bag.lnSpc) {
       if (bag.lnSpc.pct != null) lh = Math.max(0.5, bag.lnSpc.pct * 1.2 - lnRed);
@@ -502,8 +462,6 @@ function buildTextBox(txBody, w, h, opts) {
 function hasRealText(txBody) {
   return !!txBody && findAll(txBody, 't').some(t => t.textContent.trim() !== '');
 }
-
-/* ------------------------------ Geometry presets ------------------------------ */
 function adjMap(geom) {
   const m = {};
   kids(kid(geom, 'avLst'), 'gd').forEach(g => {
@@ -528,8 +486,6 @@ function starPath(n, ratio, w, h) {
   return d + 'Z';
 }
 const poly = pts => 'M' + pts.map(p => f2(p[0]) + ' ' + f2(p[1])).join('L') + 'Z';
-
-// بيرجع {paths:[{d, noFill, noStroke, evenodd}], line:boolean}
 function presetPaths(prst, w, h, adj) {
   const ss = Math.min(w, h);
   const A = (k, d) => (adj[k] != null ? adj[k] : d);
@@ -616,8 +572,6 @@ function presetPaths(prst, w, h, adj) {
     default: return { paths: [P(`M0 0H${f2(w)}V${f2(h)}H0Z`)] };
   }
 }
-
-// custGeom -> مسارات
 function custPaths(geom, w, h) {
   const out = [];
   kids(kid(geom, 'pathLst'), 'path').forEach(pe => {
@@ -645,8 +599,6 @@ function custPaths(geom, w, h) {
   });
   return { paths: out };
 }
-
-/* ------------------------------ SVG paint helpers ------------------------------ */
 const DASH = { dash: [4, 3], sysDash: [3, 1], dot: [1, 2], sysDot: [1, 1], lgDash: [8, 3], dashDot: [4, 3, 1, 3], sysDashDot: [3, 1, 1, 1], lgDashDot: [8, 3, 1, 3], lgDashDotDot: [8, 3, 1, 3, 1, 3], sysDashDotDot: [3, 1, 1, 1, 1, 1] };
 function paintAttr(fill, defs, w, h, L, kind) { // kind: 'fill' | 'stroke'
   if (!fill || fill.type === 'none' || fill.type === 'group') return `${kind}="none"`;
@@ -683,8 +635,6 @@ function fillCss(fill, L) {
   if (fill.type === 'blip') { const u = fill.rid && L.ctx.media[fill.rid]; return u ? `url("${u}") center/100% 100% no-repeat` : null; }
   return null;
 }
-
-/* ------------------------------ Shapes ------------------------------ */
 function readXfrm(spPr) {
   const x = kid(spPr, 'xfrm') || kid(spPr, 'xfrm');
   if (!x) return null;
@@ -737,7 +687,6 @@ function shadowCss(spPr, ctx) {
 }
 
 function bodyPrChain(list) {
-  // list: عناصر bodyPr من الأقل أولوية للأعلى
   const merged = { el: null, fontScale: 1, lnSpcReduction: 0, autofit: false };
   const attrs = {};
   let autofitSet = false;
@@ -752,7 +701,6 @@ function bodyPrChain(list) {
   merged.el = fake;
   return merged;
 }
-
 function renderSp(parent, sp, L, info) {
   const ctx = L.ctx;
   const cNvPr = dig(sp, 'nvSpPr', 'cNvPr') || dig(sp, 'nvCxnSpPr', 'cNvPr') || findOne(sp, 'cNvPr');
@@ -762,25 +710,21 @@ function renderSp(parent, sp, L, info) {
   const spPr = kid(sp, 'spPr'), txBody = kid(sp, 'txBody'), style = kid(sp, 'style');
   let inh = null;
   if (ph) {
-    if (!L.isSlide) return;                      // الـplaceholders في الـlayout/master مش بتتعرض
+    if (!L.isSlide) return;
     inh = L.findPh(ph);
   }
-  const phSps = inh ? [inh.master, inh.layout].filter(Boolean) : [];   // من الأقل للأعلى
+  const phSps = inh ? [inh.master, inh.layout].filter(Boolean) : [];   
   const phSpPrs = phSps.map(s => kid(s, 'spPr'));
   let xf = readXfrm(spPr);
   if (!xf) for (let i = phSpPrs.length - 1; i >= 0 && !xf; i--) xf = readXfrm(phSpPrs[i]);
   if (!xf) return;
   const b = toBox(xf, info);
   if (b.w < 0.01 && b.h < 0.01 && !(L.isSlide)) return;
-
-  // geometry
   let geom = kid(spPr, 'prstGeom') || kid(spPr, 'custGeom');
   for (let i = phSpPrs.length - 1; i >= 0 && !geom; i--) geom = kid(phSpPrs[i], 'prstGeom') || kid(phSpPrs[i], 'custGeom');
   const isCxn = sp.localName === 'cxnSp';
   let prst = geom && geom.localName === 'prstGeom' ? attr(geom, 'prst', 'rect') : (geom ? 'cust' : (isCxn ? 'line' : 'rect'));
   const geo = geom && geom.localName === 'custGeom' ? custPaths(geom, b.w, b.h) : presetPaths(prst, b.w, b.h, adjMap(geom));
-
-  // fill
   let fill = readFill(spPr, ctx);
   for (let i = phSpPrs.length - 1; i >= 0 && !fill; i--) fill = readFill(phSpPrs[i], ctx);
   if (!fill && style) {
@@ -788,16 +732,12 @@ function renderSp(parent, sp, L, info) {
     if (idx > 0) fill = themeFill(idx, resolveColor(colorChild(fr), ctx), ctx, idx >= 1001);
   }
   if (fill && fill.type === 'group') fill = null;
-  // line
   let phLn = null;
   for (let i = phSpPrs.length - 1; i >= 0 && !phLn; i--) phLn = kid(phSpPrs[i], 'ln');
   const line = resolveLine(spPr, style, ctx, phLn);
-
   const wrap = document.createElement('div');
   wrap.className = 'pp-sh';
   wrap.style.cssText = 'position:absolute;' + boxStyle(b);
-
-  // shape drawing
   const isLineGeo = !!geo.line;
   const needSvg = (fill && fill.type !== 'none' && !isLineGeo) || line;
   if (needSvg && b.w >= 0 && b.h >= 0) {
@@ -839,8 +779,6 @@ function renderSp(parent, sp, L, info) {
       `<svg xmlns="http://www.w3.org/2000/svg" width="${f2(b.w + pad * 2)}" height="${f2(b.h + pad * 2)}" viewBox="${-pad} ${-pad} ${f2(b.w + pad * 2)} ${f2(b.h + pad * 2)}" style="position:absolute;left:${-pad}px;top:${-pad}px;overflow:visible">` +
       (defs.length ? `<defs>${defs.join('')}</defs>` : '') + `<g${flip ? ` transform="${flip}"` : ''}>${pathsSvg}</g></svg>`);
   }
-
-  // text
   if (txBody && hasRealText(txBody)) {
     const styleKey = !ph ? 'other' : (/title/i.test(attr(ph, 'type', '')) ? 'title' : (/^(dt|ftr|sldNum)$/.test(attr(ph, 'type', '')) ? 'other' : 'body'));
     const chain = [L.pres.defaultTextStyle];
@@ -853,8 +791,7 @@ function renderSp(parent, sp, L, info) {
     if (style) { const fr = kid(style, 'fontRef'); const cc = colorChild(fr); if (cc) defColor = resolveColor(cc, ctx); }
     const styleColor = defColor;
     if (!defColor) defColor = resolveColor({ localName: 'schemeClr', getAttribute: () => 'tx1', hasAttribute: () => true, children: [] }, ctx);
-    if (styleColor && !ph) chain.splice(1, 0, new Array(9).fill({ defRPr: { color: styleColor } }));   // لون الـfontRef أقوى من الافتراضي
-    // مستطيل النص الداخلي للأشكال غير المستطيلة
+    if (styleColor && !ph) chain.splice(1, 0, new Array(9).fill({ defRPr: { color: styleColor } }));   
     let ti = [0, 0, 0, 0];
     if (prst === 'ellipse' || prst === 'flowChartConnector') ti = [b.w * .1464, b.h * .1464, b.w * .1464, b.h * .1464];
     else if (prst === 'diamond' || prst === 'flowChartDecision') ti = [b.w / 4, b.h / 4, b.w / 4, b.h / 4];
@@ -903,7 +840,6 @@ function renderPic(parent, pic, L, info) {
   wrap.appendChild(img);
   parent.appendChild(wrap);
 }
-
 function renderGroup(parent, grp, L, info) {
   const grpSpPr = kid(grp, 'grpSpPr');
   const xf = readXfrm(grpSpPr); if (!xf) return;
@@ -916,11 +852,8 @@ function renderGroup(parent, grp, L, info) {
   renderChildren(wrap, grp, L, inner);
   parent.appendChild(wrap);
 }
-
-/* ------------------------------ Tables ------------------------------ */
 const TBL_ACCENT = { '{5C22544A-7EE6-4342-B048-85BDC9FD1C3A}': 'accent1', '{21E4AEA4-8DFA-4A89-87EB-49C32662AFE0}': 'accent2', '{F5AB1C69-6EDB-4FF4-983F-18BD219EF322}': 'accent3', '{00A15C55-8517-42AA-B614-E9B94910E393}': 'accent4', '{7DF18680-E054-41AD-8BC1-D1AEF772440D}': 'accent5', '{93296810-A885-4BE3-A3E7-6D5BEEA58F35}': 'accent6' };
 function mix(c, t, k) { return { r: Math.round(c.r * k + t * (1 - k)), g: Math.round(c.g * k + t * (1 - k)), b: Math.round(c.b * k + t * (1 - k)), a: 1 }; }
-// ستايل جاهز لو الملف مفيهوش تعريف الستايل
 function builtinTableStyle(id, ctx) {
   if (id === '{2D5ABB26-0587-4C30-8999-92F81FD0307C}') return { whole: {}, };
   if (id === '{5940675A-B579-460E-94D1-54222C63F5DA}') { const k = { r: 0, g: 0, b: 0, a: 1 }; return { whole: { bL: k, bR: k, bT: k, bB: k, bIH: k, bIV: k } }; }
@@ -985,7 +918,6 @@ function renderTable(parent, tbl, b, L) {
       const isFirstRow = flag('firstRow') && ri === 0, isLastRow = flag('lastRow') && ri === nR - 1;
       const isFirstCol = flag('firstCol') && ci === 0, isLastCol = flag('lastCol') && ci === nC - 1;
       const bandIdx = ri - (flag('firstRow') ? 1 : 0);
-      // دمج خصائص الستايل
       let sp = Object.assign({}, style.whole);
       if (flag('bandRow') && !isFirstRow && !isLastRow) Object.assign(sp, bandIdx % 2 === 0 ? style.band1H : style.band2H);
       if (flag('bandCol') && !isFirstCol) Object.assign(sp, ci % 2 === 0 ? style.band1V : style.band2V);
@@ -1003,7 +935,6 @@ function renderTable(parent, tbl, b, L) {
       const anchor = attr(tcPr, 'anchor', 't');
       let st = `padding:${f2(padT)}px ${f2(padR)}px ${f2(padB)}px ${f2(padL)}px;vertical-align:${anchor === 'ctr' ? 'middle' : anchor === 'b' ? 'bottom' : 'top'};overflow:hidden;`;
       if (bg) st += `background:${bg};`;
-      // borders
       const edge = (tag, key, insideKey, isEdge) => {
         const ln = kid(tcPr, tag);
         if (ln) { const f = readFill(ln, ctx); if (f && f.type === 'solid') return `${f2(Math.max(numAttr(ln, 'w', 12700) * PX, .75))}px solid ${cssColor(f.color)}`; if (f && f.type === 'none') return 'none'; }
@@ -1029,8 +960,6 @@ function renderTable(parent, tbl, b, L) {
   t.appendChild(tbody);
   parent.appendChild(t);
 }
-
-/* ------------------------------ Charts ------------------------------ */
 function cacheVals(el) { return findAll(el, 'pt').sort((a, b) => numAttr(a, 'idx', 0) - numAttr(b, 'idx', 0)).map(p => (kid(p, 'v') || {}).textContent); }
 function niceMax(v) { if (v <= 0) return 1; const p = Math.pow(10, Math.floor(Math.log10(v))); const n = v / p; return (n <= 1 ? 1 : n <= 2 ? 2 : n <= 5 ? 5 : 10) * p; }
 function fmtNum(n) { if (Math.abs(n) >= 1e6) return (n / 1e6).toFixed(1).replace(/\.0$/, '') + 'M'; if (Math.abs(n) >= 1e4) return (n / 1e3).toFixed(1).replace(/\.0$/, '') + 'K'; return String(Math.round(n * 100) / 100); }
@@ -1163,9 +1092,7 @@ function renderChart(parent, cdoc, b, L) {
   box.innerHTML = `<svg xmlns="http://www.w3.org/2000/svg" width="${f2(b.w)}" height="${f2(b.h)}" viewBox="0 0 ${f2(b.w)} ${f2(b.h)}" style="position:absolute;left:0;top:0">${svg}</svg>` + labs.join('');
 }
 
-/* ------------------------------ Frames (table / chart / diagram) ------------------------------ */
 function renderFrame(parent, gf, L, info) {
-  // graphicFrame بيحط xfrm مباشرة (p:xfrm)
   const xEl = kid(gf, 'xfrm');
   if (!xEl) return;
   const off = kid(xEl, 'off'), ext = kid(xEl, 'ext');
@@ -1207,8 +1134,6 @@ function renderChildren(parent, tree, L, info) {
     } catch (e) { console.warn('[ppt-pdf] shape skipped', e); L.stats.unsupported.add('عنصر معقد'); }
   }
 }
-
-/* ------------------------------ تحميل الملف ------------------------------ */
 const MIME = { png: 'image/png', jpg: 'image/jpeg', jpeg: 'image/jpeg', gif: 'image/gif', svg: 'image/svg+xml', bmp: 'image/bmp', webp: 'image/webp' };
 function bytesToDataUrl(bytes, mime) {
   let bin = ''; const CH = 0x8000;
@@ -1245,7 +1170,6 @@ async function loadMedia(pres, rels) {
   }
   return out;
 }
-
 const normT = t => ({ ctrTitle: 'title', subTitle: 'body', obj: 'body', tbl: 'body', chart: 'body', media: 'body', pic: 'body', clipArt: 'body', dgm: 'body' })[t] || t || 'body';
 function collectPh(tree) {
   const out = [];
@@ -1261,7 +1185,6 @@ function matchPh(list, type, idx, useIdx) {
   if (!m) m = list.find(p => normT(p.type) === normT(type));
   return m;
 }
-
 async function loadMaster(pres, path) {
   if (pres.masters[path]) return pres.masters[path];
   const doc = await pres.pkg.xml(path);
@@ -1295,7 +1218,6 @@ async function loadLayout(pres, path) {
   pres.layouts[path] = l;
   return l;
 }
-
 async function loadPresentation(file) {
   let pkg;
   try { pkg = await openPackage(await file.arrayBuffer()); } catch (e) { throw new Error('NOT_PPTX'); }
@@ -1310,18 +1232,14 @@ async function loadPresentation(file) {
   const prels = await readRels(pkg, 'ppt/presentation.xml');
   const paths = kids(kid(root, 'sldIdLst'), 'sldId').map(s => prels[relId(s)] && prels[relId(s)].target).filter(Boolean);
   if (!paths.length) throw new Error('NO_SLIDES');
-  // الستايلات الافتراضية للنص
   const firstMaster = Object.values(prels).find(r => r.type === 'slideMaster');
   const baseMaster = firstMaster ? await loadMaster(pres, firstMaster.target) : null;
   if (baseMaster) pres.defaultTextStyle = readListStyle(kid(root, 'defaultTextStyle'), baseMaster.ctx);
-  // ستايلات الجداول
   const tsDoc = await pkg.xml('ppt/tableStyles.xml');
   if (tsDoc) findAll(tsDoc, 'tblStyle').forEach(s => { pres.tableStyles[attr(s, 'styleId')] = s; });
-  paths.forEach(p => pres.slides.push({ path: p, hidden: false }));   // المخفي بنكتشفه بعدين على مهل
+  paths.forEach(p => pres.slides.push({ path: p, hidden: false })); 
   return pres;
 }
-
-/* ------------------------------ بناء سلايد واحد ------------------------------ */
 function applyBackground(root, bgEl, ctx, L) {
   if (!bgEl) return false;
   const pr = kid(bgEl, 'bgPr'), ref = kid(bgEl, 'bgRef');
@@ -1336,7 +1254,6 @@ function applyBackground(root, bgEl, ctx, L) {
   root.style.background = css;
   return true;
 }
-
 async function buildSlide(pres, index) {
   const sInfo = pres.slides[index];
   const pkg = pres.pkg;
@@ -1346,12 +1263,10 @@ async function buildSlide(pres, index) {
   const layout = await loadLayout(pres, lRel.target);
   const master = layout.master;
   const sroot = sdoc.documentElement;
-  // clrMap override
   const clrMap = Object.assign({}, master.clrMap);
   const ov = dig(sroot, 'clrMapOvr', 'overrideClrMapping');
   if (ov) Array.from(ov.attributes).forEach(a => { clrMap[a.name] = a.value; });
   const ctx = { pkg, theme: master.theme, clrMap, rels, media: await loadMedia(pres, rels), phClr: null };
-  // charts + diagrams
   const chartDocs = {}, diagramDocs = {};
   for (const r of Object.values(rels)) {
     if (r.type === 'chart' && r.target) chartDocs[r.target] = await pkg.xml(r.target);
@@ -1386,8 +1301,6 @@ async function buildSlide(pres, index) {
   renderChildren(root, dig(sroot, 'cSld', 'spTree'), Object.assign({}, base, { ctx, isSlide: true, findPh, onTitle: t => { if (!title) title = t; } }), idMap);
   return { root, title: title.replace(/\s+/g, ' ').trim(), stats };
 }
-
-/* ------------------------------ تحويل السلايد لصورة ------------------------------ */
 let stage = null;
 function getStage() {
   if (stage && stage.isConnected) return stage;
@@ -1410,7 +1323,7 @@ function ensureFonts() {
 }
 function fitTexts(root) {
   root.querySelectorAll('.pp-text[data-autofit]').forEach(box => {
-    if (box.style.getPropertyValue('--fs') !== '1') return;       // الـfontScale محسوب من PowerPoint نفسه
+    if (box.style.getPropertyValue('--fs') !== '1') return;      
     const avail = box.clientHeight - parseFloat(getComputedStyle(box).paddingTop) - parseFloat(getComputedStyle(box).paddingBottom);
     if (!(avail > 0)) return;
     const prev = box.style.justifyContent; box.style.justifyContent = 'flex-start';
@@ -1438,8 +1351,6 @@ function dropSlideCache(pres, index) {
     pkg.drop(p.substring(0, p.lastIndexOf('/') + 1) + '_rels/' + p.substring(p.lastIndexOf('/') + 1) + '.rels');
   } catch (e) { }
 }
-/* التقاط السلايد بمحرّك المتصفح نفسه (SVG foreignObject) — النص والهايلايت بيطلعوا بنفس مكانهم بالظبط.
-   html2canvas بيعيد رسم النص بحساباته هو فكان بيزحزح الأسطر ويكسّر الهايلايت. */
 const CAPTURE_BASE_CSS = '*,*::before,*::after{box-sizing:border-box;border:0 solid}img,svg,video,canvas{display:block;vertical-align:middle}img,video{max-width:100%;height:auto}';
 async function foreignCapture(root, wPx, hPx, scale, quality) {
   const cs = getComputedStyle(root);
@@ -1465,7 +1376,7 @@ async function foreignCapture(root, wPx, hPx, scale, quality) {
     return blob;
   } finally { /* data URL: مفيش حاجة تتفضّى */ }
 }
-let useForeign = true;   // لو المتصفح مش بيدعمها بنرجع لـ html2canvas تلقائي
+let useForeign = true; 
 async function renderSlide(pres, index, scale, quality) {
   await ensureFonts();
   const { root, title, stats } = await buildSlide(pres, index);
@@ -1484,15 +1395,12 @@ async function renderSlide(pres, index, scale, quality) {
     }
     if (!blob) {
     const canvas = await window.html2canvas(root, { scale, backgroundColor: '#ffffff', useCORS: true, logging: false, width: Math.round(wPx), height: Math.round(hPx), windowWidth: Math.round(wPx), windowHeight: Math.round(hPx),
-      // مننسخش باقي صفحة الموقع (ده كان بيبطّأ كل سلايد)
       ignoreElements: el => document.body.contains(el) && el !== root && !root.contains(el) && !el.contains(root) });
     blob = await new Promise(r => canvas.toBlob(r, 'image/jpeg', quality || 0.92));
     }
   } finally { root.remove(); dropSlideCache(pres, index); }
   return { blob, title, links, w: wPx, h: hPx, unsupported: Array.from(stats.unsupported) };
 }
-
-/* ------------------------------ بناء الـPDF ------------------------------ */
 async function buildPdf(items, pres, opts) {
   const jsPDF = (window.jspdf && window.jspdf.jsPDF) || window.jsPDF;
   const per = opts.per || 1;
@@ -1532,8 +1440,6 @@ async function buildPdf(items, pres, opts) {
   try { doc.setProperties({ title: opts.title || 'Presentation', creator: 'ETO.Edu' }); } catch (e) { }
   return doc.output('blob');
 }
-
-/* ------------------------------ PDF -> PPTX ------------------------------ */
 async function pdfPageToJpeg(page, scale, q) {
   const vp = page.getViewport({ scale });
   const c = document.createElement('canvas'); c.width = Math.ceil(vp.width); c.height = Math.ceil(vp.height);
@@ -1561,7 +1467,6 @@ async function buildPptx(pdf, pageNums, opts) {
   for (let k = 0; k < pageNums.length; k++) {
     const page = await pdf.getPage(pageNums[k]);
     const v = page.getViewport({ scale: 1 });
-    // نفس نسبة الصفحة جوه السلايد (في حالة اختلاف المقاسات بنوسّط)
     const sc = opts.px / Math.max(v.width, v.height) ;
     const img = await pdfPageToJpeg(page, sc, opts.q);
     let w = wIn, h = (v.height / v.width) * wIn;
@@ -1579,8 +1484,6 @@ async function buildPptx(pdf, pageNums, opts) {
   if (!(out instanceof Blob)) throw new Error('PPTX_WRITE');
   return out;
 }
-
-/* ------------------------------ الواجهة ------------------------------ */
 function initUI() {
   if (!$('pp-file') || !$('pp-drop')) return;
   const S = { mode: 'ppt', file: null, pres: null, pdf: null, items: [], run: 0, busy: false, cancel: false, outUrl: null, warn: new Set() };
@@ -1596,7 +1499,6 @@ function initUI() {
   const show = (id, on) => { const e = $(id); if (e) e.classList.toggle('hidden', !on); };
   const toast = (m, t) => { if (typeof showToast === 'function') showToast(m, t); };
   const fmtSize = n => n > 1048576 ? (n / 1048576).toFixed(1) + ' MB' : Math.max(1, Math.round(n / 1024)) + ' KB';
-
   function setProgress(p, text) {
     show('pp-progress', true);
     $('pp-progress-bar').style.width = clamp(p, 0, 100) + '%';
@@ -1605,7 +1507,6 @@ function initUI() {
   const tick = () => new Promise(r => setTimeout(r, 0));
   const wait = ms => new Promise(r => setTimeout(r, ms));
   const whenIdle = () => new Promise(r => (window.requestIdleCallback ? window.requestIdleCallback(() => r(), { timeout: 600 }) : setTimeout(r, 80)));
-
   function clearOut() { if (S.outUrl) { URL.revokeObjectURL(S.outUrl); S.outUrl = null; } show('pp-result', false); }
   function resetAll() {
     S.run++; S.cancel = true;
@@ -1643,8 +1544,6 @@ function initUI() {
       ? '<li>الأداة بتقرا ملف الـPPTX وترسم كل سلايد بخطوطه وألوانه وأشكاله وصوره وجداوله.</li><li>الصفحات بتتحفظ كصور عالية الجودة جوه الـPDF، فالشكل بيطلع ثابت على أي جهاز.</li><li>الروابط والعناوين بتفضل شغالة داخل الـPDF.</li>'
       : '<li>كل صفحة PDF بتتحول لسلايد بنفس مقاس الصفحة وبنفس شكلها بالظبط.</li><li>نص الصفحة ممكن يتحط في ملاحظات السلايد عشان تنسخه وتدور فيه.</li><li>السلايدات بتفتح في PowerPoint وGoogle Slides وKeynote.</li>';
   }
-
-  /* ---------- كروت المعاينة ---------- */
   function buildThumbs() {
     const g = $('pp-thumbs'); g.innerHTML = '';
     const ar = S.mode === 'ppt' ? S.pres.W / S.pres.H : (S.thumbAr || 1.414);
@@ -1674,16 +1573,15 @@ function initUI() {
     const ok = n > 0 && !S.busy && S.ready;
     $('pp-convert').disabled = !ok; $('pp-convert').classList.toggle('is-disabled', !ok);
   }
-  /* ---------- معاينات كسولة: بنرسم بس السلايدات اللي ظاهرة على الشاشة، واحد واحد ---------- */
   function setupLazyThumbs(run) {
     if (TQ.io) TQ.io.disconnect();
-    TQ.q = []; TQ.lastScroll = Date.now() + 700;   // نبدأ المعاينات بعد ما الصفحة تهدا
+    TQ.q = []; TQ.lastScroll = Date.now() + 700;  
     TQ.io = new IntersectionObserver(entries => {
       entries.forEach(en => {
         const it = S.items[+en.target.dataset.i];
         if (!it || it.tdone) return;
         if (en.isIntersecting) { if (!TQ.q.includes(it)) TQ.q.push(it); }
-        else TQ.q = TQ.q.filter(x => x !== it);   // لو اتعدّى بسرعة في السكرول منرسمهوش
+        else TQ.q = TQ.q.filter(x => x !== it); 
       });
       pumpThumbs(run);
     }, { root: $('pp-thumbs'), rootMargin: '250px' });
@@ -1694,7 +1592,6 @@ function initUI() {
     TQ.on = true;
     try {
       while (TQ.q.length && run === S.run && !S.busy) {
-        // مستنيين المستخدم يبطّل سكرول، وبعدين المتصفح يبقى فاضي
         while (run === S.run && Date.now() - TQ.lastScroll < 250) await wait(100);
         await whenIdle();
         if (run !== S.run || S.busy) break;
@@ -1709,7 +1606,7 @@ function initUI() {
         } catch (e) { it.tblob = await blankSlide(S.pres, it.i + 1); }
         it.tdone = true;
         setThumb(it);
-        await wait(120);   // راحة بين كل معاينة والتانية
+        await wait(120); 
       }
     } finally { TQ.on = false; }
   }
@@ -1727,6 +1624,13 @@ function initUI() {
       if (!window.html2canvas || !window.jspdf) { toast('مكتبات التصدير لسه بتتحمل، جرّب بعد ثواني', 'error'); return; }
     } else {
       if (!isPdf) { toast(/\.pptx?$/i.test(name) ? 'ده ملف PowerPoint، اختار "PowerPoint إلى PDF" من فوق' : 'اختار ملف PDF', 'error'); return; }
+      try {
+        await window.ETO_LOADERS.loadPDFJS();
+      } catch (e) {
+        toast('تعذر تحميل مكتبة قراءة PDF', 'error');
+        return;
+      }
+
       if (!window.pdfjsLib || !window.PptxGenJS) { toast('مكتبات التحويل لسه بتتحمل، جرّب بعد ثواني', 'error'); return; }
     }
     resetAll();
@@ -1745,8 +1649,6 @@ function initUI() {
       resetAll();
     }
   }
-
-  // فحص السلايدات المخفية على دفعات صغيرة من غير ما نعمل parse للسلايدات كلها
   async function scanHidden(run) {
     const list = S.pres.slides, n = list.length;
     for (let k = 0; k < n; k++) {
@@ -1769,7 +1671,7 @@ function initUI() {
     updateCount();
   }
   async function prepPpt(file, run) {
-    await wait(50);   // نسيب الشاشة تتحدّث قبل القراءة
+    await wait(50);  
     const pres = await loadPresentation(file);
     if (run !== S.run) return;
     S.pres = pres;
@@ -1781,7 +1683,7 @@ function initUI() {
     await scanHidden(run);
     if (run !== S.run) return;
     S.ready = true; updateCount();
-    setupLazyThumbs(run);   // المعاينات بتتحمّل واحدة واحدة على مهل
+    setupLazyThumbs(run);  
   }
   async function blankSlide(pres, n) {
     const c = document.createElement('canvas'); c.width = 1280; c.height = Math.round(1280 * pres.H / pres.W);
@@ -1802,7 +1704,6 @@ function initUI() {
     show('pp-thumbs-wrap', true);
     buildThumbs();
     S.ready = true; updateCount();
-    // معاينات خفيفة في الخلفية
     for (const it of S.items) {
       if (run !== S.run) return;
       try {
@@ -1833,7 +1734,6 @@ function initUI() {
         setProgress(0, `جاري تحويل السلايد 1 من ${list.length}`);
         blob = await buildPdf(list, S.pres, {
           per, title: S.pres.name,
-          // كل سلايد بيتحوّل ساعتها ويتحط في الـPDF مباشرة (مفيش تخزين لكل الصور مرة واحدة)
           render: async it => {
             if (S.cancel || run !== S.run) throw new Error('CANCELLED');
             try {

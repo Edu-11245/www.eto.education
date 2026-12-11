@@ -1,0 +1,8 @@
+/* صفحة Your Pc: بتملا الشاشة كلها فوق شريط الموقع */
+#page-your-pc{position:fixed;inset:0;z-index:9990;padding:0!important;background:#05070f}
+#your-pc-root{position:absolute;inset:0;max-width:none!important;margin:0!important;padding:0!important}
+#pc-box{position:absolute;inset:0}
+.pc-loading{position:absolute;inset:0;display:grid;place-items:center;color:#94a3b8;font:700 14px Cairo,sans-serif}
+/* زرار الرجوع اللي بيظهر في شاشة التحميل / تسجيل الدخول (بعد التشغيل بيستخدم زرار الرجوع اللي في شريط الجهاز) */
+.pc-top-back{position:absolute;top:12px;right:12px;z-index:5;display:inline-flex;align-items:center;gap:7px;background:#1e293b;border:1px solid #334155;color:#e2e8f0;border-radius:999px;padding:7px 14px;font:800 13px Cairo,sans-serif;cursor:pointer}
+.pc-top-back:hover{border-color:#60a5fa}
