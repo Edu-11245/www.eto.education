@@ -166,43 +166,55 @@ window.ETO_CONTENT["sci-cnu"] = /*DATA*/{
         },
         {
           "title": "Assignment 1 - Animal classification history",
-          "url": "https://github.com/Edu-11245/ETO-EDUCATION/blob/main/assigmensts/Biology/assignment-1.html",
+          "url": "https://github.com/Edu-11245/Cnu-Assignments-f.science-1st-term.com/blob/main/Zoology%20101/assignment-1.html",
           "kind": "html",
           "group": "الحلول"
         },
         {
           "title": "Assignment 2 - Define the following terms",
-          "url": "https://github.com/Edu-11245/ETO-EDUCATION/blob/main/assigmensts/Biology/assignment-2.html",
+          "url": "https://github.com/Edu-11245/Cnu-Assignments-f.science-1st-term.com/blob/main/Zoology%20101/assignment-2.html",
           "kind": "html",
           "group": "الحلول"
         },
         {
           "title": "Assignment 3 - Types of nutrition",
-          "url": "https://github.com/Edu-11245/ETO-EDUCATION/blob/main/assigmensts/Biology/assignment-3.html",
+          "url": "https://github.com/Edu-11245/Cnu-Assignments-f.science-1st-term.com/blob/main/Zoology%20101/assignment-3.html",
           "kind": "html",
           "group": "الحلول"
         },
         {
           "title": "Assignment 4 - Modes of life",
-          "url": "https://github.com/Edu-11245/ETO-EDUCATION/blob/main/assigmensts/Biology/assignment-4.html",
+          "url": "https://github.com/Edu-11245/Cnu-Assignments-f.science-1st-term.com/blob/main/Zoology%20101/assignment-4.html",
           "kind": "html",
           "group": "الحلول"
         },
         {
           "title": "Assignment 5 - Define the following terms (Porifera/Cnidaria)",
-          "url": "https://github.com/Edu-11245/ETO-EDUCATION/blob/main/assigmensts/Biology/assignment-5.html",
+          "url": "https://github.com/Edu-11245/Cnu-Assignments-f.science-1st-term.com/blob/main/Zoology%20101/assignment-5.html",
           "kind": "html",
           "group": "الحلول"
         },
         {
-          "title": "Assignment 6 - Water canal systems in sponges",
-          "url": "https://github.com/Edu-11245/ETO-EDUCATION/blob/main/assigmensts/Biology/assignment-6.html",
+          "title": "Assignment 6 -  Draw Water canal systems in sponges",
+          "url": "https://github.com/Edu-11245/Cnu-Assignments-f.science-1st-term.com/blob/main/Zoology%20101/assignment-6.html",
           "kind": "html",
           "group": "الحلول"
         },
         {
-          "title": "Assignment - Membranous organelles",
-          "url": "https://github.com/Edu-11245/ETO-EDUCATION/blob/main/assigmensts/Biology/assignment-organelles.html",
+          "title": "Assignment 7 - Compare between Platyhelminthes, Nematoda, Annelida",
+          "url": "https://github.com/Edu-11245/Cnu-Assignments-f.science-1st-term.com/blob/main/Zoology%20101/assignment-7.html",
+          "kind": "html",
+          "group": "الحلول"
+        },
+        {
+          "title": "Assignment 8 - Compare between Turbellaria, Monogenea, Trematoda, Cestoda",
+          "url": "https://github.com/Edu-11245/Cnu-Assignments-f.science-1st-term.com/blob/main/Zoology%20101/assignment-8.html",
+          "kind": "html",
+          "group": "الحلول"
+        },
+        {
+          "title": "Assignment 9 - Compare between Oligochaeta, Polychaeta, Hirudinea",
+          "url": "https://github.com/Edu-11245/Cnu-Assignments-f.science-1st-term.com/blob/main/Zoology%20101/assignment-9.html",
           "kind": "html",
           "group": "الحلول"
         }
