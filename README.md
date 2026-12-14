@@ -10,7 +10,7 @@
 </p>
 
 <p align="center">
-<a href="https://edu-11245.github.io/ETO-EDUCATION/"><img src="https://img.shields.io/badge/%D8%A7%D9%81%D8%AA%D8%AD_%D8%A7%D9%84%D9%85%D9%88%D9%82%D8%B9-edu--11245.github.io%2FETO--EDUCATION-2563eb?style=for-the-badge" alt="افتح الموقع edu-11245.github.io/ETO-EDUCATION"></a>
+<a href="https://edu-11245.github.io/www.eto.education"><img src="https://img.shields.io/badge/%D8%A7%D9%81%D8%AA%D8%AD_%D8%A7%D9%84%D9%85%D9%88%D9%82%D8%B9-edu--11245.github.io%2FETO--EDUCATION-2563eb?style=for-the-badge" alt="افتح الموقع edu-11245.github.io/www.eto.education"></a>
 </p>
 
 <p align="center">
@@ -75,7 +75,7 @@
 
 وفي أي صفحة هتلاقي **بحث شامل** بيوصّلك لأي أداة بالاسم، وزرار **الوضع الداكن**، وزرار رجوع صغير.
 
-<p align="center"><a href="https://edu-11245.github.io/ETO-EDUCATION/#education"><img src="https://img.shields.io/badge/%D8%A7%D9%81%D8%AA%D8%AD-%D8%A7%D9%84%D8%AA%D8%B9%D9%84%D9%8A%D9%85-2563eb?style=for-the-badge" alt="افتح التعليم"></a> <a href="https://edu-11245.github.io/ETO-EDUCATION/#extra-tools"><img src="https://img.shields.io/badge/%D8%A7%D9%81%D8%AA%D8%AD-%D8%A7%D9%84%D8%A3%D8%AF%D9%88%D8%A7%D8%AA-0b2545?style=for-the-badge" alt="افتح الأدوات"></a> <a href="https://edu-11245.github.io/ETO-EDUCATION/#islamic"><img src="https://img.shields.io/badge/%D8%A7%D9%81%D8%AA%D8%AD-%D8%A7%D9%84%D8%B1%D9%83%D9%86_%D8%A7%D9%84%D8%AF%D9%8A%D9%86%D9%8A-047857?style=for-the-badge" alt="افتح الركن الديني"></a></p>
+<p align="center"><a href="https://edu-11245.github.io/www.eto.education/#education"><img src="https://img.shields.io/badge/%D8%A7%D9%81%D8%AA%D8%AD-%D8%A7%D9%84%D8%AA%D8%B9%D9%84%D9%8A%D9%85-2563eb?style=for-the-badge" alt="افتح التعليم"></a> <a href="https://edu-11245.github.io/www.eto.education/#extra-tools"><img src="https://img.shields.io/badge/%D8%A7%D9%81%D8%AA%D8%AD-%D8%A7%D9%84%D8%A3%D8%AF%D9%88%D8%A7%D8%AA-0b2545?style=for-the-badge" alt="افتح الأدوات"></a> <a href="https://edu-11245.github.io/www.eto.education/#islamic"><img src="https://img.shields.io/badge/%D8%A7%D9%81%D8%AA%D8%AD-%D8%A7%D9%84%D8%B1%D9%83%D9%86_%D8%A7%D9%84%D8%AF%D9%8A%D9%86%D9%8A-047857?style=for-the-badge" alt="افتح الركن الديني"></a></p>
 
 ---
 
@@ -87,7 +87,7 @@
 
 كل المدرسين بتوعك في مكان واحد. دوّر على المدرس، شوف المادة، وادخل على منصته مباشرة.
 
-<p align="center"><a href="https://edu-11245.github.io/ETO-EDUCATION/#my-teachers"><img src="https://img.shields.io/badge/%D8%A7%D9%81%D8%AA%D8%AD-%D9%85%D8%AF%D8%B1%D8%B3%D9%8A%D9%86%D9%8A-2563eb?style=for-the-badge" alt="افتح مدرسيني"></a></p>
+<p align="center"><a href="https://edu-11245.github.io/www.eto.education/#my-teachers"><img src="https://img.shields.io/badge/%D8%A7%D9%81%D8%AA%D8%AD-%D9%85%D8%AF%D8%B1%D8%B3%D9%8A%D9%86%D9%8A-2563eb?style=for-the-badge" alt="افتح مدرسيني"></a></p>
 
 ---
 
@@ -97,7 +97,7 @@
 
 كل المنصات التعليمية مترتبة حسب النوع والمجال، ومعاها بحث وفلاتر. بدل ما تحفظ عشرين لينك، كلها هنا.
 
-<p align="center"><a href="https://edu-11245.github.io/ETO-EDUCATION/#my-platforms"><img src="https://img.shields.io/badge/%D8%A7%D9%81%D8%AA%D8%AD-%D9%85%D9%86%D8%B5%D8%A7%D8%AA%D9%8A-2563eb?style=for-the-badge" alt="افتح منصاتي"></a></p>
+<p align="center"><a href="https://edu-11245.github.io/www.eto.education/#my-platforms"><img src="https://img.shields.io/badge/%D8%A7%D9%81%D8%AA%D8%AD-%D9%85%D9%86%D8%B5%D8%A7%D8%AA%D9%8A-2563eb?style=for-the-badge" alt="افتح منصاتي"></a></p>
 
 ---
 
@@ -112,7 +112,7 @@
 - **قيّم الملف** عشان تفيد طلبة تانيين.
 - **عندك ملخص؟** ابعته من الموقع، هيفتحلك واتساب ببياناتك جاهزة، ويتراجع وبعد الموافقة يظهر لكل الطلبة.
 
-<p align="center"><a href="https://edu-11245.github.io/ETO-EDUCATION/#summaries"><img src="https://img.shields.io/badge/%D8%A7%D9%81%D8%AA%D8%AD-%D9%85%D9%84%D8%AE%D8%B5%D8%A7%D8%AA_%D8%A7%D9%84%D8%B7%D9%84%D8%A7%D8%A8-2563eb?style=for-the-badge" alt="افتح ملخصات الطلاب"></a></p>
+<p align="center"><a href="https://edu-11245.github.io/www.eto.education/#summaries"><img src="https://img.shields.io/badge/%D8%A7%D9%81%D8%AA%D8%AD-%D9%85%D9%84%D8%AE%D8%B5%D8%A7%D8%AA_%D8%A7%D9%84%D8%B7%D9%84%D8%A7%D8%A8-2563eb?style=for-the-badge" alt="افتح ملخصات الطلاب"></a></p>
 
 ---
 
@@ -122,7 +122,7 @@
 
 امتحانات ومراجعات مرتبة حسب الصف ونوع الدراسة، جاهزة للمعاينة والتحميل، ومعاها تقييم عشان تعرف أنهي ملف يستاهل.
 
-<p align="center"><a href="https://edu-11245.github.io/ETO-EDUCATION/#exams"><img src="https://img.shields.io/badge/%D8%A7%D9%81%D8%AA%D8%AD-%D8%A8%D9%86%D9%83_%D8%A7%D9%84%D8%A7%D9%85%D8%AA%D8%AD%D8%A7%D9%86%D8%A7%D8%AA-2563eb?style=for-the-badge" alt="افتح بنك الامتحانات"></a></p>
+<p align="center"><a href="https://edu-11245.github.io/www.eto.education/#exams"><img src="https://img.shields.io/badge/%D8%A7%D9%81%D8%AA%D8%AD-%D8%A8%D9%86%D9%83_%D8%A7%D9%84%D8%A7%D9%85%D8%AA%D8%AD%D8%A7%D9%86%D8%A7%D8%AA-2563eb?style=for-the-badge" alt="افتح بنك الامتحانات"></a></p>
 
 ---
 
@@ -136,7 +136,7 @@
 - اختار لون الجدول، وحط **هدفك الأسبوعي** وعدد ساعات المذاكرة.
 - حمّله **PDF** أو اطبعه، وارفع الملف تاني في أي وقت وكمّل تعديل.
 
-<p align="center"><a href="https://edu-11245.github.io/ETO-EDUCATION/#schedule"><img src="https://img.shields.io/badge/%D8%A7%D9%81%D8%AA%D8%AD-%D8%AC%D8%AF%D9%88%D9%84%D9%8A-2563eb?style=for-the-badge" alt="افتح جدولي"></a></p>
+<p align="center"><a href="https://edu-11245.github.io/www.eto.education/#schedule"><img src="https://img.shields.io/badge/%D8%A7%D9%81%D8%AA%D8%AD-%D8%AC%D8%AF%D9%88%D9%84%D9%8A-2563eb?style=for-the-badge" alt="افتح جدولي"></a></p>
 
 ---
 
@@ -151,7 +151,7 @@
 - تكة صوتية في آخر ١٠ ثواني، وتنبيه من المتصفح، وتختار نغمة النهاية ومستوى الصوت.
 - إعداداتك بتتحفظ.
 
-<p align="center"><a href="https://edu-11245.github.io/ETO-EDUCATION/#pomodoro"><img src="https://img.shields.io/badge/%D8%A7%D9%81%D8%AA%D8%AD-%D8%AA%D8%A7%D9%8A%D9%85%D8%B1_%D8%A8%D9%88%D9%85%D9%88%D8%AF%D9%88%D8%B1%D9%88-2563eb?style=for-the-badge" alt="افتح تايمر بومودورو"></a></p>
+<p align="center"><a href="https://edu-11245.github.io/www.eto.education/#pomodoro"><img src="https://img.shields.io/badge/%D8%A7%D9%81%D8%AA%D8%AD-%D8%AA%D8%A7%D9%8A%D9%85%D8%B1_%D8%A8%D9%88%D9%85%D9%88%D8%AF%D9%88%D8%B1%D9%88-2563eb?style=for-the-badge" alt="افتح تايمر بومودورو"></a></p>
 
 ---
 
@@ -161,7 +161,7 @@
 
 دخل درجتك والمجموع الكلي، وتعرف نسبتك المئوية في ثانية.
 
-<p align="center"><a href="https://edu-11245.github.io/ETO-EDUCATION/#percentage"><img src="https://img.shields.io/badge/%D8%A7%D9%81%D8%AA%D8%AD-%D8%A7%D8%AD%D8%B3%D8%A8%D9%84%D9%8A_%D9%83%D8%A7%D9%85_%25-2563eb?style=for-the-badge" alt="افتح احسبلي كام %"></a></p>
+<p align="center"><a href="https://edu-11245.github.io/www.eto.education/#percentage"><img src="https://img.shields.io/badge/%D8%A7%D9%81%D8%AA%D8%AD-%D8%A7%D8%AD%D8%B3%D8%A8%D9%84%D9%8A_%D9%83%D8%A7%D9%85_%25-2563eb?style=for-the-badge" alt="افتح احسبلي كام %"></a></p>
 
 ---
 
@@ -175,7 +175,7 @@
 - اختار الزوايا **درجات أو راديان**.
 - **سجل العمليات** بيتحفظ وتقدر ترجعله وتنسخ أي نتيجة.
 
-<p align="center"><a href="https://edu-11245.github.io/ETO-EDUCATION/#calculator"><img src="https://img.shields.io/badge/%D8%A7%D9%81%D8%AA%D8%AD-%D8%A2%D9%84%D8%A9_%D8%AD%D8%A7%D8%B3%D8%A8%D8%A9_%D8%B9%D9%84%D9%85%D9%8A%D8%A9-2563eb?style=for-the-badge" alt="افتح آلة حاسبة علمية"></a></p>
+<p align="center"><a href="https://edu-11245.github.io/www.eto.education/#calculator"><img src="https://img.shields.io/badge/%D8%A7%D9%81%D8%AA%D8%AD-%D8%A2%D9%84%D8%A9_%D8%AD%D8%A7%D8%B3%D8%A8%D8%A9_%D8%B9%D9%84%D9%85%D9%8A%D8%A9-2563eb?style=for-the-badge" alt="افتح آلة حاسبة علمية"></a></p>
 
 ---
 
@@ -188,7 +188,7 @@
 - ترجمة بين **العربي والإنجليزي والفرنسي والألماني والإسباني والتركي**، مع اكتشاف تلقائي للغة.
 - تحت الترجمة **صياغة مصرية أبسط** بنفس المعنى.
 
-<p align="center"><a href="https://edu-11245.github.io/ETO-EDUCATION/#translate"><img src="https://img.shields.io/badge/%D8%A7%D9%81%D8%AA%D8%AD-%D8%AA%D8%B1%D8%AC%D9%85%D9%84%D9%8A-2563eb?style=for-the-badge" alt="افتح ترجملي"></a></p>
+<p align="center"><a href="https://edu-11245.github.io/www.eto.education/#translate"><img src="https://img.shields.io/badge/%D8%A7%D9%81%D8%AA%D8%AD-%D8%AA%D8%B1%D8%AC%D9%85%D9%84%D9%8A-2563eb?style=for-the-badge" alt="افتح ترجملي"></a></p>
 
 ---
 
@@ -202,7 +202,7 @@
 - **الملفات محفوظة على جهازك بس**، مش على أي سيرفر.
 - تجهيز أسئلة بمساعدة ChatGPT: تنسخ طلب جاهز، وتاخد ملف الأسئلة، وتستورده في الشيت أو الامتحان.
 
-<p align="center"><a href="https://edu-11245.github.io/ETO-EDUCATION/#library"><img src="https://img.shields.io/badge/%D8%A7%D9%81%D8%AA%D8%AD-%D9%85%D9%83%D8%AA%D8%A8%D8%AA%D9%8A-2563eb?style=for-the-badge" alt="افتح مكتبتي"></a></p>
+<p align="center"><a href="https://edu-11245.github.io/www.eto.education/#library"><img src="https://img.shields.io/badge/%D8%A7%D9%81%D8%AA%D8%AD-%D9%85%D9%83%D8%AA%D8%A8%D8%AA%D9%8A-2563eb?style=for-the-badge" alt="افتح مكتبتي"></a></p>
 
 ---
 
@@ -215,7 +215,7 @@
 - صوت **ولد أو بنت**، **عربي أو إنجليزي**.
 - تضبط السرعة ودرجة الصوت، وتختار صوت معين من أصوات جهازك.
 
-<p align="center"><a href="https://edu-11245.github.io/ETO-EDUCATION/#reader"><img src="https://img.shields.io/badge/%D8%A7%D9%81%D8%AA%D8%AD-%D9%82%D8%A7%D8%B1%D8%A6_%D8%B5%D9%88%D8%AA%D9%8A-2563eb?style=for-the-badge" alt="افتح قارئ صوتي"></a></p>
+<p align="center"><a href="https://edu-11245.github.io/www.eto.education/#reader"><img src="https://img.shields.io/badge/%D8%A7%D9%81%D8%AA%D8%AD-%D9%82%D8%A7%D8%B1%D8%A6_%D8%B5%D9%88%D8%AA%D9%8A-2563eb?style=for-the-badge" alt="افتح قارئ صوتي"></a></p>
 
 ---
 
@@ -225,7 +225,7 @@
 
 ثيمات تريّح عينك وانت بتذاكر، وتظليل للكلمات المهمة، وتقدر ترجّع أي صفحة للشكل الأصلي.
 
-<p align="center"><a href="https://edu-11245.github.io/ETO-EDUCATION/#cleaner"><img src="https://img.shields.io/badge/%D8%A7%D9%81%D8%AA%D8%AD-%D8%AA%D9%84%D9%88%D9%8A%D9%86_PDF_%D9%88%D8%AA%D8%B8%D9%84%D9%8A%D9%84-2563eb?style=for-the-badge" alt="افتح تلوين PDF وتظليل"></a></p>
+<p align="center"><a href="https://edu-11245.github.io/www.eto.education/#cleaner"><img src="https://img.shields.io/badge/%D8%A7%D9%81%D8%AA%D8%AD-%D8%AA%D9%84%D9%88%D9%8A%D9%86_PDF_%D9%88%D8%AA%D8%B8%D9%84%D9%8A%D9%84-2563eb?style=for-the-badge" alt="افتح تلوين PDF وتظليل"></a></p>
 
 ---
 
@@ -242,7 +242,7 @@
 - ترتيب الطلاب وكشف الأوائل.
 - تصدير الكشف **PDF** للطباعة أو **Excel**.
 
-<p align="center"><a href="https://edu-11245.github.io/ETO-EDUCATION/#grades"><img src="https://img.shields.io/badge/%D8%A7%D9%81%D8%AA%D8%AD-%D9%83%D8%B4%D9%81_%D8%A7%D9%84%D8%AF%D8%B1%D8%AC%D8%A7%D8%AA-7c3aed?style=for-the-badge" alt="افتح كشف الدرجات"></a></p>
+<p align="center"><a href="https://edu-11245.github.io/www.eto.education/#grades"><img src="https://img.shields.io/badge/%D8%A7%D9%81%D8%AA%D8%AD-%D9%83%D8%B4%D9%81_%D8%A7%D9%84%D8%AF%D8%B1%D8%AC%D8%A7%D8%AA-7c3aed?style=for-the-badge" alt="افتح كشف الدرجات"></a></p>
 
 ---
 
@@ -255,7 +255,7 @@
 - ضيف توقيعك (حتى لو صورة) وهيتنضف ويتحط على الشهادة، مع ختم وتاريخ.
 - **شهادة لكل طالب في الفصل مرة واحدة** بدل ما تكتب كل اسم لوحده.
 
-<p align="center"><a href="https://edu-11245.github.io/ETO-EDUCATION/#certificate"><img src="https://img.shields.io/badge/%D8%A7%D9%81%D8%AA%D8%AD-%D8%B4%D9%87%D8%A7%D8%AF%D8%A7%D8%AA_%D8%A7%D9%84%D8%AA%D9%82%D8%AF%D9%8A%D8%B1-7c3aed?style=for-the-badge" alt="افتح شهادات التقدير"></a></p>
+<p align="center"><a href="https://edu-11245.github.io/www.eto.education/#certificate"><img src="https://img.shields.io/badge/%D8%A7%D9%81%D8%AA%D8%AD-%D8%B4%D9%87%D8%A7%D8%AF%D8%A7%D8%AA_%D8%A7%D9%84%D8%AA%D9%82%D8%AF%D9%8A%D8%B1-7c3aed?style=for-the-badge" alt="افتح شهادات التقدير"></a></p>
 
 ---
 
@@ -265,7 +265,7 @@
 
 صمم شيتات وأسئلة بأستايلات مميزة مع صور وخطوط إجابة، وشوف التعديل **قدامك على طول**. وفي الآخر PDF للطباعة، أو تصدّر الأسئلة كملف للامتحان الأونلاين.
 
-<p align="center"><a href="https://edu-11245.github.io/ETO-EDUCATION/#teacher"><img src="https://img.shields.io/badge/%D8%A7%D9%81%D8%AA%D8%AD-%D8%A7%D9%84%D8%B4%D9%8A%D8%AA%D8%A7%D8%AA-7c3aed?style=for-the-badge" alt="افتح الشيتات"></a></p>
+<p align="center"><a href="https://edu-11245.github.io/www.eto.education/#teacher"><img src="https://img.shields.io/badge/%D8%A7%D9%81%D8%AA%D8%AD-%D8%A7%D9%84%D8%B4%D9%8A%D8%AA%D8%A7%D8%AA-7c3aed?style=for-the-badge" alt="افتح الشيتات"></a></p>
 
 ---
 
@@ -275,7 +275,7 @@
 
 قوالب للمذاكرة والتنظيم والكتابة والطباعة، تختار وتعدّل المقاس والتفاصيل وتحمّل PDF.
 
-<p align="center"><a href="https://edu-11245.github.io/ETO-EDUCATION/#templates"><img src="https://img.shields.io/badge/%D8%A7%D9%81%D8%AA%D8%AD-%D8%A7%D9%84%D9%82%D9%88%D8%A7%D9%84%D8%A8-7c3aed?style=for-the-badge" alt="افتح القوالب"></a></p>
+<p align="center"><a href="https://edu-11245.github.io/www.eto.education/#templates"><img src="https://img.shields.io/badge/%D8%A7%D9%81%D8%AA%D8%AD-%D8%A7%D9%84%D9%82%D9%88%D8%A7%D9%84%D8%A8-7c3aed?style=for-the-badge" alt="افتح القوالب"></a></p>
 
 ---
 
@@ -285,7 +285,7 @@
 
 حدد الإجابة الصح ودرجة كل سؤال، وطلّع ملف للامتحان الأونلاين ونسخة PDF للامتحان الورقي.
 
-<p align="center"><a href="https://edu-11245.github.io/ETO-EDUCATION/#answers-key"><img src="https://img.shields.io/badge/%D8%A7%D9%81%D8%AA%D8%AD-%D9%85%D9%84%D9%81_%D8%A7%D9%84%D8%A5%D8%AC%D8%A7%D8%A8%D8%A7%D8%AA-7c3aed?style=for-the-badge" alt="افتح ملف الإجابات"></a></p>
+<p align="center"><a href="https://edu-11245.github.io/www.eto.education/#answers-key"><img src="https://img.shields.io/badge/%D8%A7%D9%81%D8%AA%D8%AD-%D9%85%D9%84%D9%81_%D8%A7%D9%84%D8%A5%D8%AC%D8%A7%D8%A8%D8%A7%D8%AA-7c3aed?style=for-the-badge" alt="افتح ملف الإجابات"></a></p>
 
 ---
 
@@ -300,7 +300,7 @@
 - **انشر** وخد لينك ورسالة جاهزة تبعتها للطلاب بضغطة واتساب.
 - الطالب بيدخل في أي وقت بين البداية والنهاية، وبيتقفل عليه لما مدته تخلص، وقبل البداية بيشوف **عدّاد تنازلي**.
 
-<p align="center"><a href="https://edu-11245.github.io/ETO-EDUCATION/#exam-maker"><img src="https://img.shields.io/badge/%D8%A7%D9%81%D8%AA%D8%AD-%D8%A5%D9%86%D8%B4%D8%A7%D8%A1_%D8%A7%D9%85%D8%AA%D8%AD%D8%A7%D9%86_%D8%A3%D9%88%D9%86%D9%84%D8%A7%D9%8A%D9%86-7c3aed?style=for-the-badge" alt="افتح إنشاء امتحان أونلاين"></a></p>
+<p align="center"><a href="https://edu-11245.github.io/www.eto.education/#exam-maker"><img src="https://img.shields.io/badge/%D8%A7%D9%81%D8%AA%D8%AD-%D8%A5%D9%86%D8%B4%D8%A7%D8%A1_%D8%A7%D9%85%D8%AA%D8%AD%D8%A7%D9%86_%D8%A3%D9%88%D9%86%D9%84%D8%A7%D9%8A%D9%86-7c3aed?style=for-the-badge" alt="افتح إنشاء امتحان أونلاين"></a></p>
 
 ---
 
@@ -310,7 +310,7 @@
 
 شوف كل الامتحانات اللي نشرتها، ونتيجة كل طالب، ونسب النجاح، والأسئلة اللي الطلاب غلطوا فيها أكتر، وتفاصيل إجابات كل طالب.
 
-<p align="center"><a href="https://edu-11245.github.io/ETO-EDUCATION/#student-exams"><img src="https://img.shields.io/badge/%D8%A7%D9%81%D8%AA%D8%AD-%D8%A7%D9%85%D8%AA%D8%AD%D8%A7%D9%86%D8%A7%D8%AA_%D8%B7%D9%84%D8%A7%D8%A8%D9%8A_%D9%88%D9%86%D8%AA%D8%A7%D8%A6%D8%AC%D9%87%D8%A7-7c3aed?style=for-the-badge" alt="افتح امتحانات طلابي ونتائجها"></a></p>
+<p align="center"><a href="https://edu-11245.github.io/www.eto.education/#student-exams"><img src="https://img.shields.io/badge/%D8%A7%D9%81%D8%AA%D8%AD-%D8%A7%D9%85%D8%AA%D8%AD%D8%A7%D9%86%D8%A7%D8%AA_%D8%B7%D9%84%D8%A7%D8%A8%D9%8A_%D9%88%D9%86%D8%AA%D8%A7%D8%A6%D8%AC%D9%87%D8%A7-7c3aed?style=for-the-badge" alt="افتح امتحانات طلابي ونتائجها"></a></p>
 
 ---
 
@@ -320,7 +320,7 @@
 
 صوّرت المحاضرة بالكاميرا والصورة غامقة؟ الأداة بتبيّضها وتحسّنها لحد ما تبقى زي الملف المطبوع.
 
-<p align="center"><a href="https://edu-11245.github.io/ETO-EDUCATION/#image-cleaner"><img src="https://img.shields.io/badge/%D8%A7%D9%81%D8%AA%D8%AD-%D8%AA%D9%86%D8%B8%D9%8A%D9%81_%D8%B5%D9%88%D8%B1_%D8%A7%D9%84%D9%85%D8%AD%D8%A7%D8%B6%D8%B1%D8%A7%D8%AA-7c3aed?style=for-the-badge" alt="افتح تنظيف صور المحاضرات"></a></p>
+<p align="center"><a href="https://edu-11245.github.io/www.eto.education/#image-cleaner"><img src="https://img.shields.io/badge/%D8%A7%D9%81%D8%AA%D8%AD-%D8%AA%D9%86%D8%B8%D9%8A%D9%81_%D8%B5%D9%88%D8%B1_%D8%A7%D9%84%D9%85%D8%AD%D8%A7%D8%B6%D8%B1%D8%A7%D8%AA-7c3aed?style=for-the-badge" alt="افتح تنظيف صور المحاضرات"></a></p>
 
 ---
 
@@ -330,7 +330,7 @@
 
 ارفع ملفين وشوف **الفرق بينهم صفحة بصفحة** مع تلوين لأي حاجة اتغيّرت.
 
-<p align="center"><a href="https://edu-11245.github.io/ETO-EDUCATION/#compare"><img src="https://img.shields.io/badge/%D8%A7%D9%81%D8%AA%D8%AD-%D9%85%D9%82%D8%A7%D8%B1%D9%86%D8%A9_%D9%86%D8%B3%D8%AE%D8%AA%D9%8A%D9%86_PDF-7c3aed?style=for-the-badge" alt="افتح مقارنة نسختين PDF"></a></p>
+<p align="center"><a href="https://edu-11245.github.io/www.eto.education/#compare"><img src="https://img.shields.io/badge/%D8%A7%D9%81%D8%AA%D8%AD-%D9%85%D9%82%D8%A7%D8%B1%D9%86%D8%A9_%D9%86%D8%B3%D8%AE%D8%AA%D9%8A%D9%86_PDF-7c3aed?style=for-the-badge" alt="افتح مقارنة نسختين PDF"></a></p>
 
 ---
 
@@ -344,70 +344,70 @@
 <table>
 <tr>
 <td align="center" valign="top" width="33%">
-<a href="https://edu-11245.github.io/ETO-EDUCATION/#merge"><img src="docs/screenshots/merge.png" alt="دمج" width="260"></a><br>
+<a href="https://edu-11245.github.io/www.eto.education/#merge"><img src="docs/screenshots/merge.png" alt="دمج" width="260"></a><br>
 <b>دمج</b><br>
 <sub>تجمّع كذا ملف في واحد وترتّبهم بالسحب</sub>
 </td>
 <td align="center" valign="top" width="33%">
-<a href="https://edu-11245.github.io/ETO-EDUCATION/#extract"><img src="docs/screenshots/extract.png" alt="استخراج وحذف" width="260"></a><br>
+<a href="https://edu-11245.github.io/www.eto.education/#extract"><img src="docs/screenshots/extract.png" alt="استخراج وحذف" width="260"></a><br>
 <b>استخراج وحذف</b><br>
 <sub>تختار صفحات تحتفظ بيها أو تمسحها</sub>
 </td>
 <td align="center" valign="top" width="33%">
-<a href="https://edu-11245.github.io/ETO-EDUCATION/#editor"><img src="docs/screenshots/editor.png" alt="تعديل وقص" width="260"></a><br>
+<a href="https://edu-11245.github.io/www.eto.education/#editor"><img src="docs/screenshots/editor.png" alt="تعديل وقص" width="260"></a><br>
 <b>تعديل وقص</b><br>
 <sub>تدوّر الصفحات المقلوبة وتقص الحواف السودا</sub>
 </td>
 </tr>
 <tr>
 <td align="center" valign="top" width="33%">
-<a href="https://edu-11245.github.io/ETO-EDUCATION/#convert"><img src="docs/screenshots/convert.png" alt="صور وPDF" width="260"></a><br>
+<a href="https://edu-11245.github.io/www.eto.education/#convert"><img src="docs/screenshots/convert.png" alt="صور وPDF" width="260"></a><br>
 <b>صور وPDF</b><br>
 <sub>ابني ملف من صور، أو طلّع الصور، أو حوّل الصفحات لصور</sub>
 </td>
 <td align="center" valign="top" width="33%">
-<a href="https://edu-11245.github.io/ETO-EDUCATION/#pdf-to-word"><img src="docs/screenshots/pdf-to-word.png" alt="PDF إلى Word" width="260"></a><br>
+<a href="https://edu-11245.github.io/www.eto.education/#pdf-to-word"><img src="docs/screenshots/pdf-to-word.png" alt="PDF إلى Word" width="260"></a><br>
 <b>PDF إلى Word</b><br>
 <sub>كل صفحة بنفس شكلها داخل ملف Word</sub>
 </td>
 <td align="center" valign="top" width="33%">
-<a href="https://edu-11245.github.io/ETO-EDUCATION/#text"><img src="docs/screenshots/text.png" alt="نصوص وملخصات" width="260"></a><br>
+<a href="https://edu-11245.github.io/www.eto.education/#text"><img src="docs/screenshots/text.png" alt="نصوص وملخصات" width="260"></a><br>
 <b>نصوص وملخصات</b><br>
 <sub>طلّع النص من الملف (وبيقرا **العربي من الملفات الممسوحة**)</sub>
 </td>
 </tr>
 <tr>
 <td align="center" valign="top" width="33%">
-<a href="https://edu-11245.github.io/ETO-EDUCATION/#watermark"><img src="docs/screenshots/watermark.png" alt="علامة مائية" width="260"></a><br>
+<a href="https://edu-11245.github.io/www.eto.education/#watermark"><img src="docs/screenshots/watermark.png" alt="علامة مائية" width="260"></a><br>
 <b>علامة مائية</b><br>
 <sub>نص شفاف بيدعم العربي بحروف متصلة صح</sub>
 </td>
 <td align="center" valign="top" width="33%">
-<a href="https://edu-11245.github.io/ETO-EDUCATION/#reorder"><img src="docs/screenshots/reorder.png" alt="إعادة ترتيب" width="260"></a><br>
+<a href="https://edu-11245.github.io/www.eto.education/#reorder"><img src="docs/screenshots/reorder.png" alt="إعادة ترتيب" width="260"></a><br>
 <b>إعادة ترتيب</b><br>
 <sub>اسحب وأفلت الصفحات وسجّل الترتيب</sub>
 </td>
 <td align="center" valign="top" width="33%">
-<a href="https://edu-11245.github.io/ETO-EDUCATION/#protect"><img src="docs/screenshots/protect.png" alt="حماية بكلمة مرور" width="260"></a><br>
+<a href="https://edu-11245.github.io/www.eto.education/#protect"><img src="docs/screenshots/protect.png" alt="حماية بكلمة مرور" width="260"></a><br>
 <b>حماية بكلمة مرور</b><br>
 <sub>تشفير حقيقي، والملف يطلب الباسورد عند فتحه</sub>
 </td>
 </tr>
 <tr>
 <td align="center" valign="top" width="33%">
-<a href="https://edu-11245.github.io/ETO-EDUCATION/#compress"><img src="docs/screenshots/compress.png" alt="ضغط" width="260"></a><br>
+<a href="https://edu-11245.github.io/www.eto.education/#compress"><img src="docs/screenshots/compress.png" alt="ضغط" width="260"></a><br>
 <b>ضغط</b><br>
 <sub>صغّر حجم الملف</sub>
 </td>
 <td align="center" valign="top" width="33%">
-<a href="https://edu-11245.github.io/ETO-EDUCATION/#ppt-pdf"><img src="docs/screenshots/ppt-pdf.png" alt="PowerPoint و PDF" width="260"></a><br>
+<a href="https://edu-11245.github.io/www.eto.education/#ppt-pdf"><img src="docs/screenshots/ppt-pdf.png" alt="PowerPoint و PDF" width="260"></a><br>
 <b>PowerPoint و PDF</b><br>
 <sub>تحويل بين العروض وملفات PDF</sub>
 </td>
 </tr>
 </table>
 
-<p align="center"><a href="https://edu-11245.github.io/ETO-EDUCATION/#pdf-tools"><img src="https://img.shields.io/badge/%D8%A7%D9%81%D8%AA%D8%AD-%D8%A3%D8%AF%D9%88%D8%A7%D8%AA_PDF-dc2626?style=for-the-badge" alt="افتح أدوات PDF"></a></p>
+<p align="center"><a href="https://edu-11245.github.io/www.eto.education/#pdf-tools"><img src="https://img.shields.io/badge/%D8%A7%D9%81%D8%AA%D8%AD-%D8%A3%D8%AF%D9%88%D8%A7%D8%AA_PDF-dc2626?style=for-the-badge" alt="افتح أدوات PDF"></a></p>
 
 ---
 
@@ -419,41 +419,41 @@
 <table>
 <tr>
 <td align="center" valign="top" width="33%">
-<a href="https://edu-11245.github.io/ETO-EDUCATION/#mp3-to-mp4"><img src="docs/screenshots/mp3-to-mp4.png" alt="MP3 إلى MP4" width="260"></a><br>
+<a href="https://edu-11245.github.io/www.eto.education/#mp3-to-mp4"><img src="docs/screenshots/mp3-to-mp4.png" alt="MP3 إلى MP4" width="260"></a><br>
 <b>MP3 إلى MP4</b><br>
 <sub>حوّل الصوت لفيديو بصورة غلاف أو خلفية ملونة وبارات صوتية متحركة</sub>
 </td>
 <td align="center" valign="top" width="33%">
-<a href="https://edu-11245.github.io/ETO-EDUCATION/#mp4-to-mp3"><img src="docs/screenshots/mp4-to-mp3.png" alt="MP4 إلى MP3" width="260"></a><br>
+<a href="https://edu-11245.github.io/www.eto.education/#mp4-to-mp3"><img src="docs/screenshots/mp4-to-mp3.png" alt="MP4 إلى MP3" width="260"></a><br>
 <b>MP4 إلى MP3</b><br>
 <sub>طلّع الصوت من أي فيديو بالجودة اللي تختارها</sub>
 </td>
 <td align="center" valign="top" width="33%">
-<a href="https://edu-11245.github.io/ETO-EDUCATION/#mp3-to-wav"><img src="docs/screenshots/mp3-to-wav.png" alt="MP3 إلى WAV" width="260"></a><br>
+<a href="https://edu-11245.github.io/www.eto.education/#mp3-to-wav"><img src="docs/screenshots/mp3-to-wav.png" alt="MP3 إلى WAV" width="260"></a><br>
 <b>MP3 إلى WAV</b><br>
 <sub>ملف غير مضغوط بجودة 16 أو 24 بت</sub>
 </td>
 </tr>
 <tr>
 <td align="center" valign="top" width="33%">
-<a href="https://edu-11245.github.io/ETO-EDUCATION/#wav-to-mp3"><img src="docs/screenshots/wav-to-mp3.png" alt="WAV إلى MP3" width="260"></a><br>
+<a href="https://edu-11245.github.io/www.eto.education/#wav-to-mp3"><img src="docs/screenshots/wav-to-mp3.png" alt="WAV إلى MP3" width="260"></a><br>
 <b>WAV إلى MP3</b><br>
 <sub>صغّر حجم ملفات الـ WAV</sub>
 </td>
 <td align="center" valign="top" width="33%">
-<a href="https://edu-11245.github.io/ETO-EDUCATION/#mp3-to-ogg"><img src="docs/screenshots/mp3-to-ogg.png" alt="MP3 إلى OGG" width="260"></a><br>
+<a href="https://edu-11245.github.io/www.eto.education/#mp3-to-ogg"><img src="docs/screenshots/mp3-to-ogg.png" alt="MP3 إلى OGG" width="260"></a><br>
 <b>MP3 إلى OGG</b><br>
 <sub>جودة أعلى وحجم أصغر</sub>
 </td>
 <td align="center" valign="top" width="33%">
-<a href="https://edu-11245.github.io/ETO-EDUCATION/#ogg-to-mp3"><img src="docs/screenshots/ogg-to-mp3.png" alt="OGG إلى MP3" width="260"></a><br>
+<a href="https://edu-11245.github.io/www.eto.education/#ogg-to-mp3"><img src="docs/screenshots/ogg-to-mp3.png" alt="OGG إلى MP3" width="260"></a><br>
 <b>OGG إلى MP3</b><br>
 <sub>يشتغل على أي جهاز</sub>
 </td>
 </tr>
 </table>
 
-<p align="center"><a href="https://edu-11245.github.io/ETO-EDUCATION/#audio-tools"><img src="https://img.shields.io/badge/%D8%A7%D9%81%D8%AA%D8%AD-%D8%A3%D8%AF%D9%88%D8%A7%D8%AA_%D8%A7%D9%84%D8%B5%D9%88%D8%AA-ea580c?style=for-the-badge" alt="افتح أدوات الصوت"></a></p>
+<p align="center"><a href="https://edu-11245.github.io/www.eto.education/#audio-tools"><img src="https://img.shields.io/badge/%D8%A7%D9%81%D8%AA%D8%AD-%D8%A3%D8%AF%D9%88%D8%A7%D8%AA_%D8%A7%D9%84%D8%B5%D9%88%D8%AA-ea580c?style=for-the-badge" alt="افتح أدوات الصوت"></a></p>
 
 ---
 
@@ -471,7 +471,7 @@
 ### Bio Labs (معمل العملي)
 **60 عينة** في **7 لابات** (الخلايا، الميكروسكوب، العضيات، النواة والانقسام، الأجنة، الأوليات، اللافقاريات): صور ورسومات من محاضراتك، الاسم بالعربي والإنجليزي والعلمي، أجزاء مسمّاة ودليل فهم للامتحان العملي، ومشاركة أي عينة بلينك بيظهر باسمها وصورتها.
 
-<p align="center"><a href="https://edu-11245.github.io/ETO-EDUCATION/#edu-tools"><img src="https://img.shields.io/badge/%D8%A7%D9%81%D8%AA%D8%AD-%D8%A7%D9%84%D8%A3%D8%AF%D9%88%D8%A7%D8%AA_%D8%A7%D9%84%D8%AA%D8%B9%D9%84%D9%8A%D9%85%D9%8A%D8%A9-0d9488?style=for-the-badge" alt="افتح الأدوات التعليمية"></a></p>
+<p align="center"><a href="https://edu-11245.github.io/www.eto.education/#edu-tools"><img src="https://img.shields.io/badge/%D8%A7%D9%81%D8%AA%D8%AD-%D8%A7%D9%84%D8%A3%D8%AF%D9%88%D8%A7%D8%AA_%D8%A7%D9%84%D8%AA%D8%B9%D9%84%D9%8A%D9%85%D9%8A%D8%A9-0d9488?style=for-the-badge" alt="افتح الأدوات التعليمية"></a></p>
 
 ---
 
@@ -485,7 +485,7 @@
 
 كورسات لغات خطوة بخطوة، كل كورس مقسّم لوحدات ودروس، وواجهة الصفحات بتدعم الإسباني والفرنسي والألماني.
 
-<p align="center"><a href="https://edu-11245.github.io/ETO-EDUCATION/"><img src="https://img.shields.io/badge/%D8%A7%D9%81%D8%AA%D8%AD-%D8%A7%D9%81%D8%AA%D8%AD_%D8%A7%D9%84%D9%85%D9%88%D9%82%D8%B9-2563eb?style=for-the-badge" alt="افتح افتح الموقع"></a></p>
+<p align="center"><a href="https://edu-11245.github.io/www.eto.education/"><img src="https://img.shields.io/badge/%D8%A7%D9%81%D8%AA%D8%AD-%D8%A7%D9%81%D8%AA%D8%AD_%D8%A7%D9%84%D9%85%D9%88%D9%82%D8%B9-2563eb?style=for-the-badge" alt="افتح افتح الموقع"></a></p>
 
 ---
 
@@ -502,7 +502,7 @@
 - **اطبع جدول يومك** أو جدول فاضي تكتبه بإيدك (PDF بتصميم شيك).
 - سجلّك محفوظ على جهازك بس.
 
-<p align="center"><a href="https://edu-11245.github.io/ETO-EDUCATION/#islamic"><img src="https://img.shields.io/badge/%D8%A7%D9%81%D8%AA%D8%AD-%D8%A7%D9%84%D8%B1%D9%83%D9%86_%D8%A7%D9%84%D8%AF%D9%8A%D9%86%D9%8A-047857?style=for-the-badge" alt="افتح الركن الديني"></a> <a href="https://edu-11245.github.io/ETO-EDUCATION/Religion/prayer-times/"><img src="https://img.shields.io/badge/%D9%85%D8%A8%D8%A7%D8%B4%D8%B1-%D9%85%D9%88%D8%A7%D9%82%D9%8A%D8%AA_%D8%A7%D9%84%D8%B5%D9%84%D8%A7%D8%A9-059669?style=for-the-badge" alt="مباشر مواقيت الصلاة"></a></p>
+<p align="center"><a href="https://edu-11245.github.io/www.eto.education/#islamic"><img src="https://img.shields.io/badge/%D8%A7%D9%81%D8%AA%D8%AD-%D8%A7%D9%84%D8%B1%D9%83%D9%86_%D8%A7%D9%84%D8%AF%D9%8A%D9%86%D9%8A-047857?style=for-the-badge" alt="افتح الركن الديني"></a> <a href="https://edu-11245.github.io/www.eto.education/Religion/prayer-times/"><img src="https://img.shields.io/badge/%D9%85%D8%A8%D8%A7%D8%B4%D8%B1-%D9%85%D9%88%D8%A7%D9%82%D9%8A%D8%AA_%D8%A7%D9%84%D8%B5%D9%84%D8%A7%D8%A9-059669?style=for-the-badge" alt="مباشر مواقيت الصلاة"></a></p>
 
 ---
 
@@ -643,23 +643,23 @@
 
 **🎒 للطالب**
 
-<p><a href="https://edu-11245.github.io/ETO-EDUCATION/#my-teachers"><img src="https://img.shields.io/badge/%D8%A7%D9%81%D8%AA%D8%AD-%D9%85%D8%AF%D8%B1%D8%B3%D9%8A%D9%86%D9%8A-2563eb?style=for-the-badge" alt="افتح مدرسيني"></a> <a href="https://edu-11245.github.io/ETO-EDUCATION/#my-platforms"><img src="https://img.shields.io/badge/%D8%A7%D9%81%D8%AA%D8%AD-%D9%85%D9%86%D8%B5%D8%A7%D8%AA%D9%8A-2563eb?style=for-the-badge" alt="افتح منصاتي"></a> <a href="https://edu-11245.github.io/ETO-EDUCATION/#summaries"><img src="https://img.shields.io/badge/%D8%A7%D9%81%D8%AA%D8%AD-%D9%85%D9%84%D8%AE%D8%B5%D8%A7%D8%AA_%D8%A7%D9%84%D8%B7%D9%84%D8%A7%D8%A8-2563eb?style=for-the-badge" alt="افتح ملخصات الطلاب"></a> <a href="https://edu-11245.github.io/ETO-EDUCATION/#exams"><img src="https://img.shields.io/badge/%D8%A7%D9%81%D8%AA%D8%AD-%D8%A8%D9%86%D9%83_%D8%A7%D9%84%D8%A7%D9%85%D8%AA%D8%AD%D8%A7%D9%86%D8%A7%D8%AA-2563eb?style=for-the-badge" alt="افتح بنك الامتحانات"></a> <a href="https://edu-11245.github.io/ETO-EDUCATION/#schedule"><img src="https://img.shields.io/badge/%D8%A7%D9%81%D8%AA%D8%AD-%D8%AC%D8%AF%D9%88%D9%84%D9%8A-2563eb?style=for-the-badge" alt="افتح جدولي"></a> <a href="https://edu-11245.github.io/ETO-EDUCATION/#pomodoro"><img src="https://img.shields.io/badge/%D8%A7%D9%81%D8%AA%D8%AD-%D8%AA%D8%A7%D9%8A%D9%85%D8%B1_%D8%A8%D9%88%D9%85%D9%88%D8%AF%D9%88%D8%B1%D9%88-2563eb?style=for-the-badge" alt="افتح تايمر بومودورو"></a> <a href="https://edu-11245.github.io/ETO-EDUCATION/#percentage"><img src="https://img.shields.io/badge/%D8%A7%D9%81%D8%AA%D8%AD-%D8%A7%D8%AD%D8%B3%D8%A8%D9%84%D9%8A_%D9%83%D8%A7%D9%85_%25-2563eb?style=for-the-badge" alt="افتح احسبلي كام %"></a> <a href="https://edu-11245.github.io/ETO-EDUCATION/#calculator"><img src="https://img.shields.io/badge/%D8%A7%D9%81%D8%AA%D8%AD-%D8%A2%D9%84%D8%A9_%D8%AD%D8%A7%D8%B3%D8%A8%D8%A9_%D8%B9%D9%84%D9%85%D9%8A%D8%A9-2563eb?style=for-the-badge" alt="افتح آلة حاسبة علمية"></a> <a href="https://edu-11245.github.io/ETO-EDUCATION/#translate"><img src="https://img.shields.io/badge/%D8%A7%D9%81%D8%AA%D8%AD-%D8%AA%D8%B1%D8%AC%D9%85%D9%84%D9%8A-2563eb?style=for-the-badge" alt="افتح ترجملي"></a> <a href="https://edu-11245.github.io/ETO-EDUCATION/#library"><img src="https://img.shields.io/badge/%D8%A7%D9%81%D8%AA%D8%AD-%D9%85%D9%83%D8%AA%D8%A8%D8%AA%D9%8A-2563eb?style=for-the-badge" alt="افتح مكتبتي"></a> <a href="https://edu-11245.github.io/ETO-EDUCATION/#reader"><img src="https://img.shields.io/badge/%D8%A7%D9%81%D8%AA%D8%AD-%D9%82%D8%A7%D8%B1%D8%A6_%D8%B5%D9%88%D8%AA%D9%8A-2563eb?style=for-the-badge" alt="افتح قارئ صوتي"></a> <a href="https://edu-11245.github.io/ETO-EDUCATION/#cleaner"><img src="https://img.shields.io/badge/%D8%A7%D9%81%D8%AA%D8%AD-%D8%AA%D9%84%D9%88%D9%8A%D9%86_PDF_%D9%88%D8%AA%D8%B8%D9%84%D9%8A%D9%84-2563eb?style=for-the-badge" alt="افتح تلوين PDF وتظليل"></a></p>
+<p><a href="https://edu-11245.github.io/www.eto.education/#my-teachers"><img src="https://img.shields.io/badge/%D8%A7%D9%81%D8%AA%D8%AD-%D9%85%D8%AF%D8%B1%D8%B3%D9%8A%D9%86%D9%8A-2563eb?style=for-the-badge" alt="افتح مدرسيني"></a> <a href="https://edu-11245.github.io/www.eto.education/#my-platforms"><img src="https://img.shields.io/badge/%D8%A7%D9%81%D8%AA%D8%AD-%D9%85%D9%86%D8%B5%D8%A7%D8%AA%D9%8A-2563eb?style=for-the-badge" alt="افتح منصاتي"></a> <a href="https://edu-11245.github.io/www.eto.education/#summaries"><img src="https://img.shields.io/badge/%D8%A7%D9%81%D8%AA%D8%AD-%D9%85%D9%84%D8%AE%D8%B5%D8%A7%D8%AA_%D8%A7%D9%84%D8%B7%D9%84%D8%A7%D8%A8-2563eb?style=for-the-badge" alt="افتح ملخصات الطلاب"></a> <a href="https://edu-11245.github.io/www.eto.education/#exams"><img src="https://img.shields.io/badge/%D8%A7%D9%81%D8%AA%D8%AD-%D8%A8%D9%86%D9%83_%D8%A7%D9%84%D8%A7%D9%85%D8%AA%D8%AD%D8%A7%D9%86%D8%A7%D8%AA-2563eb?style=for-the-badge" alt="افتح بنك الامتحانات"></a> <a href="https://edu-11245.github.io/www.eto.education/#schedule"><img src="https://img.shields.io/badge/%D8%A7%D9%81%D8%AA%D8%AD-%D8%AC%D8%AF%D9%88%D9%84%D9%8A-2563eb?style=for-the-badge" alt="افتح جدولي"></a> <a href="https://edu-11245.github.io/www.eto.education/#pomodoro"><img src="https://img.shields.io/badge/%D8%A7%D9%81%D8%AA%D8%AD-%D8%AA%D8%A7%D9%8A%D9%85%D8%B1_%D8%A8%D9%88%D9%85%D9%88%D8%AF%D9%88%D8%B1%D9%88-2563eb?style=for-the-badge" alt="افتح تايمر بومودورو"></a> <a href="https://edu-11245.github.io/www.eto.education/#percentage"><img src="https://img.shields.io/badge/%D8%A7%D9%81%D8%AA%D8%AD-%D8%A7%D8%AD%D8%B3%D8%A8%D9%84%D9%8A_%D9%83%D8%A7%D9%85_%25-2563eb?style=for-the-badge" alt="افتح احسبلي كام %"></a> <a href="https://edu-11245.github.io/www.eto.education/#calculator"><img src="https://img.shields.io/badge/%D8%A7%D9%81%D8%AA%D8%AD-%D8%A2%D9%84%D8%A9_%D8%AD%D8%A7%D8%B3%D8%A8%D8%A9_%D8%B9%D9%84%D9%85%D9%8A%D8%A9-2563eb?style=for-the-badge" alt="افتح آلة حاسبة علمية"></a> <a href="https://edu-11245.github.io/www.eto.education/#translate"><img src="https://img.shields.io/badge/%D8%A7%D9%81%D8%AA%D8%AD-%D8%AA%D8%B1%D8%AC%D9%85%D9%84%D9%8A-2563eb?style=for-the-badge" alt="افتح ترجملي"></a> <a href="https://edu-11245.github.io/www.eto.education/#library"><img src="https://img.shields.io/badge/%D8%A7%D9%81%D8%AA%D8%AD-%D9%85%D9%83%D8%AA%D8%A8%D8%AA%D9%8A-2563eb?style=for-the-badge" alt="افتح مكتبتي"></a> <a href="https://edu-11245.github.io/www.eto.education/#reader"><img src="https://img.shields.io/badge/%D8%A7%D9%81%D8%AA%D8%AD-%D9%82%D8%A7%D8%B1%D8%A6_%D8%B5%D9%88%D8%AA%D9%8A-2563eb?style=for-the-badge" alt="افتح قارئ صوتي"></a> <a href="https://edu-11245.github.io/www.eto.education/#cleaner"><img src="https://img.shields.io/badge/%D8%A7%D9%81%D8%AA%D8%AD-%D8%AA%D9%84%D9%88%D9%8A%D9%86_PDF_%D9%88%D8%AA%D8%B8%D9%84%D9%8A%D9%84-2563eb?style=for-the-badge" alt="افتح تلوين PDF وتظليل"></a></p>
 
 **🧑‍🏫 للمعلم**
 
-<p><a href="https://edu-11245.github.io/ETO-EDUCATION/#grades"><img src="https://img.shields.io/badge/%D8%A7%D9%81%D8%AA%D8%AD-%D9%83%D8%B4%D9%81_%D8%A7%D9%84%D8%AF%D8%B1%D8%AC%D8%A7%D8%AA-7c3aed?style=for-the-badge" alt="افتح كشف الدرجات"></a> <a href="https://edu-11245.github.io/ETO-EDUCATION/#certificate"><img src="https://img.shields.io/badge/%D8%A7%D9%81%D8%AA%D8%AD-%D8%B4%D9%87%D8%A7%D8%AF%D8%A7%D8%AA_%D8%A7%D9%84%D8%AA%D9%82%D8%AF%D9%8A%D8%B1-7c3aed?style=for-the-badge" alt="افتح شهادات التقدير"></a> <a href="https://edu-11245.github.io/ETO-EDUCATION/#teacher"><img src="https://img.shields.io/badge/%D8%A7%D9%81%D8%AA%D8%AD-%D8%A7%D9%84%D8%B4%D9%8A%D8%AA%D8%A7%D8%AA-7c3aed?style=for-the-badge" alt="افتح الشيتات"></a> <a href="https://edu-11245.github.io/ETO-EDUCATION/#templates"><img src="https://img.shields.io/badge/%D8%A7%D9%81%D8%AA%D8%AD-%D8%A7%D9%84%D9%82%D9%88%D8%A7%D9%84%D8%A8-7c3aed?style=for-the-badge" alt="افتح القوالب"></a> <a href="https://edu-11245.github.io/ETO-EDUCATION/#answers-key"><img src="https://img.shields.io/badge/%D8%A7%D9%81%D8%AA%D8%AD-%D9%85%D9%84%D9%81_%D8%A7%D9%84%D8%A5%D8%AC%D8%A7%D8%A8%D8%A7%D8%AA-7c3aed?style=for-the-badge" alt="افتح ملف الإجابات"></a> <a href="https://edu-11245.github.io/ETO-EDUCATION/#exam-maker"><img src="https://img.shields.io/badge/%D8%A7%D9%81%D8%AA%D8%AD-%D8%A5%D9%86%D8%B4%D8%A7%D8%A1_%D8%A7%D9%85%D8%AA%D8%AD%D8%A7%D9%86_%D8%A3%D9%88%D9%86%D9%84%D8%A7%D9%8A%D9%86-7c3aed?style=for-the-badge" alt="افتح إنشاء امتحان أونلاين"></a> <a href="https://edu-11245.github.io/ETO-EDUCATION/#student-exams"><img src="https://img.shields.io/badge/%D8%A7%D9%81%D8%AA%D8%AD-%D8%A7%D9%85%D8%AA%D8%AD%D8%A7%D9%86%D8%A7%D8%AA_%D8%B7%D9%84%D8%A7%D8%A8%D9%8A_%D9%88%D9%86%D8%AA%D8%A7%D8%A6%D8%AC%D9%87%D8%A7-7c3aed?style=for-the-badge" alt="افتح امتحانات طلابي ونتائجها"></a> <a href="https://edu-11245.github.io/ETO-EDUCATION/#image-cleaner"><img src="https://img.shields.io/badge/%D8%A7%D9%81%D8%AA%D8%AD-%D8%AA%D9%86%D8%B8%D9%8A%D9%81_%D8%B5%D9%88%D8%B1_%D8%A7%D9%84%D9%85%D8%AD%D8%A7%D8%B6%D8%B1%D8%A7%D8%AA-7c3aed?style=for-the-badge" alt="افتح تنظيف صور المحاضرات"></a> <a href="https://edu-11245.github.io/ETO-EDUCATION/#compare"><img src="https://img.shields.io/badge/%D8%A7%D9%81%D8%AA%D8%AD-%D9%85%D9%82%D8%A7%D8%B1%D9%86%D8%A9_%D9%86%D8%B3%D8%AE%D8%AA%D9%8A%D9%86_PDF-7c3aed?style=for-the-badge" alt="افتح مقارنة نسختين PDF"></a></p>
+<p><a href="https://edu-11245.github.io/www.eto.education/#grades"><img src="https://img.shields.io/badge/%D8%A7%D9%81%D8%AA%D8%AD-%D9%83%D8%B4%D9%81_%D8%A7%D9%84%D8%AF%D8%B1%D8%AC%D8%A7%D8%AA-7c3aed?style=for-the-badge" alt="افتح كشف الدرجات"></a> <a href="https://edu-11245.github.io/www.eto.education/#certificate"><img src="https://img.shields.io/badge/%D8%A7%D9%81%D8%AA%D8%AD-%D8%B4%D9%87%D8%A7%D8%AF%D8%A7%D8%AA_%D8%A7%D9%84%D8%AA%D9%82%D8%AF%D9%8A%D8%B1-7c3aed?style=for-the-badge" alt="افتح شهادات التقدير"></a> <a href="https://edu-11245.github.io/www.eto.education/#teacher"><img src="https://img.shields.io/badge/%D8%A7%D9%81%D8%AA%D8%AD-%D8%A7%D9%84%D8%B4%D9%8A%D8%AA%D8%A7%D8%AA-7c3aed?style=for-the-badge" alt="افتح الشيتات"></a> <a href="https://edu-11245.github.io/www.eto.education/#templates"><img src="https://img.shields.io/badge/%D8%A7%D9%81%D8%AA%D8%AD-%D8%A7%D9%84%D9%82%D9%88%D8%A7%D9%84%D8%A8-7c3aed?style=for-the-badge" alt="افتح القوالب"></a> <a href="https://edu-11245.github.io/www.eto.education/#answers-key"><img src="https://img.shields.io/badge/%D8%A7%D9%81%D8%AA%D8%AD-%D9%85%D9%84%D9%81_%D8%A7%D9%84%D8%A5%D8%AC%D8%A7%D8%A8%D8%A7%D8%AA-7c3aed?style=for-the-badge" alt="افتح ملف الإجابات"></a> <a href="https://edu-11245.github.io/www.eto.education/#exam-maker"><img src="https://img.shields.io/badge/%D8%A7%D9%81%D8%AA%D8%AD-%D8%A5%D9%86%D8%B4%D8%A7%D8%A1_%D8%A7%D9%85%D8%AA%D8%AD%D8%A7%D9%86_%D8%A3%D9%88%D9%86%D9%84%D8%A7%D9%8A%D9%86-7c3aed?style=for-the-badge" alt="افتح إنشاء امتحان أونلاين"></a> <a href="https://edu-11245.github.io/www.eto.education/#student-exams"><img src="https://img.shields.io/badge/%D8%A7%D9%81%D8%AA%D8%AD-%D8%A7%D9%85%D8%AA%D8%AD%D8%A7%D9%86%D8%A7%D8%AA_%D8%B7%D9%84%D8%A7%D8%A8%D9%8A_%D9%88%D9%86%D8%AA%D8%A7%D8%A6%D8%AC%D9%87%D8%A7-7c3aed?style=for-the-badge" alt="افتح امتحانات طلابي ونتائجها"></a> <a href="https://edu-11245.github.io/www.eto.education/#image-cleaner"><img src="https://img.shields.io/badge/%D8%A7%D9%81%D8%AA%D8%AD-%D8%AA%D9%86%D8%B8%D9%8A%D9%81_%D8%B5%D9%88%D8%B1_%D8%A7%D9%84%D9%85%D8%AD%D8%A7%D8%B6%D8%B1%D8%A7%D8%AA-7c3aed?style=for-the-badge" alt="افتح تنظيف صور المحاضرات"></a> <a href="https://edu-11245.github.io/www.eto.education/#compare"><img src="https://img.shields.io/badge/%D8%A7%D9%81%D8%AA%D8%AD-%D9%85%D9%82%D8%A7%D8%B1%D9%86%D8%A9_%D9%86%D8%B3%D8%AE%D8%AA%D9%8A%D9%86_PDF-7c3aed?style=for-the-badge" alt="افتح مقارنة نسختين PDF"></a></p>
 
 **📄 أدوات PDF**
 
-<p><a href="https://edu-11245.github.io/ETO-EDUCATION/#merge"><img src="https://img.shields.io/badge/%D8%A7%D9%81%D8%AA%D8%AD-%D8%AF%D9%85%D8%AC-dc2626?style=for-the-badge" alt="افتح دمج"></a> <a href="https://edu-11245.github.io/ETO-EDUCATION/#extract"><img src="https://img.shields.io/badge/%D8%A7%D9%81%D8%AA%D8%AD-%D8%A7%D8%B3%D8%AA%D8%AE%D8%B1%D8%A7%D8%AC_%D9%88%D8%AD%D8%B0%D9%81-dc2626?style=for-the-badge" alt="افتح استخراج وحذف"></a> <a href="https://edu-11245.github.io/ETO-EDUCATION/#editor"><img src="https://img.shields.io/badge/%D8%A7%D9%81%D8%AA%D8%AD-%D8%AA%D8%B9%D8%AF%D9%8A%D9%84_%D9%88%D9%82%D8%B5-dc2626?style=for-the-badge" alt="افتح تعديل وقص"></a> <a href="https://edu-11245.github.io/ETO-EDUCATION/#convert"><img src="https://img.shields.io/badge/%D8%A7%D9%81%D8%AA%D8%AD-%D8%B5%D9%88%D8%B1_%D9%88PDF-dc2626?style=for-the-badge" alt="افتح صور وPDF"></a> <a href="https://edu-11245.github.io/ETO-EDUCATION/#pdf-to-word"><img src="https://img.shields.io/badge/%D8%A7%D9%81%D8%AA%D8%AD-PDF_%D8%A5%D9%84%D9%89_Word-dc2626?style=for-the-badge" alt="افتح PDF إلى Word"></a> <a href="https://edu-11245.github.io/ETO-EDUCATION/#text"><img src="https://img.shields.io/badge/%D8%A7%D9%81%D8%AA%D8%AD-%D9%86%D8%B5%D9%88%D8%B5_%D9%88%D9%85%D9%84%D8%AE%D8%B5%D8%A7%D8%AA-dc2626?style=for-the-badge" alt="افتح نصوص وملخصات"></a> <a href="https://edu-11245.github.io/ETO-EDUCATION/#watermark"><img src="https://img.shields.io/badge/%D8%A7%D9%81%D8%AA%D8%AD-%D8%B9%D9%84%D8%A7%D9%85%D8%A9_%D9%85%D8%A7%D8%A6%D9%8A%D8%A9-dc2626?style=for-the-badge" alt="افتح علامة مائية"></a> <a href="https://edu-11245.github.io/ETO-EDUCATION/#reorder"><img src="https://img.shields.io/badge/%D8%A7%D9%81%D8%AA%D8%AD-%D8%A5%D8%B9%D8%A7%D8%AF%D8%A9_%D8%AA%D8%B1%D8%AA%D9%8A%D8%A8-dc2626?style=for-the-badge" alt="افتح إعادة ترتيب"></a> <a href="https://edu-11245.github.io/ETO-EDUCATION/#protect"><img src="https://img.shields.io/badge/%D8%A7%D9%81%D8%AA%D8%AD-%D8%AD%D9%85%D8%A7%D9%8A%D8%A9_%D8%A8%D9%83%D9%84%D9%85%D8%A9_%D9%85%D8%B1%D9%88%D8%B1-dc2626?style=for-the-badge" alt="افتح حماية بكلمة مرور"></a> <a href="https://edu-11245.github.io/ETO-EDUCATION/#compress"><img src="https://img.shields.io/badge/%D8%A7%D9%81%D8%AA%D8%AD-%D8%B6%D8%BA%D8%B7-dc2626?style=for-the-badge" alt="افتح ضغط"></a> <a href="https://edu-11245.github.io/ETO-EDUCATION/#ppt-pdf"><img src="https://img.shields.io/badge/%D8%A7%D9%81%D8%AA%D8%AD-PowerPoint_%D9%88_PDF-dc2626?style=for-the-badge" alt="افتح PowerPoint و PDF"></a></p>
+<p><a href="https://edu-11245.github.io/www.eto.education/#merge"><img src="https://img.shields.io/badge/%D8%A7%D9%81%D8%AA%D8%AD-%D8%AF%D9%85%D8%AC-dc2626?style=for-the-badge" alt="افتح دمج"></a> <a href="https://edu-11245.github.io/www.eto.education/#extract"><img src="https://img.shields.io/badge/%D8%A7%D9%81%D8%AA%D8%AD-%D8%A7%D8%B3%D8%AA%D8%AE%D8%B1%D8%A7%D8%AC_%D9%88%D8%AD%D8%B0%D9%81-dc2626?style=for-the-badge" alt="افتح استخراج وحذف"></a> <a href="https://edu-11245.github.io/www.eto.education/#editor"><img src="https://img.shields.io/badge/%D8%A7%D9%81%D8%AA%D8%AD-%D8%AA%D8%B9%D8%AF%D9%8A%D9%84_%D9%88%D9%82%D8%B5-dc2626?style=for-the-badge" alt="افتح تعديل وقص"></a> <a href="https://edu-11245.github.io/www.eto.education/#convert"><img src="https://img.shields.io/badge/%D8%A7%D9%81%D8%AA%D8%AD-%D8%B5%D9%88%D8%B1_%D9%88PDF-dc2626?style=for-the-badge" alt="افتح صور وPDF"></a> <a href="https://edu-11245.github.io/www.eto.education/#pdf-to-word"><img src="https://img.shields.io/badge/%D8%A7%D9%81%D8%AA%D8%AD-PDF_%D8%A5%D9%84%D9%89_Word-dc2626?style=for-the-badge" alt="افتح PDF إلى Word"></a> <a href="https://edu-11245.github.io/www.eto.education/#text"><img src="https://img.shields.io/badge/%D8%A7%D9%81%D8%AA%D8%AD-%D9%86%D8%B5%D9%88%D8%B5_%D9%88%D9%85%D9%84%D8%AE%D8%B5%D8%A7%D8%AA-dc2626?style=for-the-badge" alt="افتح نصوص وملخصات"></a> <a href="https://edu-11245.github.io/www.eto.education/#watermark"><img src="https://img.shields.io/badge/%D8%A7%D9%81%D8%AA%D8%AD-%D8%B9%D9%84%D8%A7%D9%85%D8%A9_%D9%85%D8%A7%D8%A6%D9%8A%D8%A9-dc2626?style=for-the-badge" alt="افتح علامة مائية"></a> <a href="https://edu-11245.github.io/www.eto.education/#reorder"><img src="https://img.shields.io/badge/%D8%A7%D9%81%D8%AA%D8%AD-%D8%A5%D8%B9%D8%A7%D8%AF%D8%A9_%D8%AA%D8%B1%D8%AA%D9%8A%D8%A8-dc2626?style=for-the-badge" alt="افتح إعادة ترتيب"></a> <a href="https://edu-11245.github.io/www.eto.education/#protect"><img src="https://img.shields.io/badge/%D8%A7%D9%81%D8%AA%D8%AD-%D8%AD%D9%85%D8%A7%D9%8A%D8%A9_%D8%A8%D9%83%D9%84%D9%85%D8%A9_%D9%85%D8%B1%D9%88%D8%B1-dc2626?style=for-the-badge" alt="افتح حماية بكلمة مرور"></a> <a href="https://edu-11245.github.io/www.eto.education/#compress"><img src="https://img.shields.io/badge/%D8%A7%D9%81%D8%AA%D8%AD-%D8%B6%D8%BA%D8%B7-dc2626?style=for-the-badge" alt="افتح ضغط"></a> <a href="https://edu-11245.github.io/www.eto.education/#ppt-pdf"><img src="https://img.shields.io/badge/%D8%A7%D9%81%D8%AA%D8%AD-PowerPoint_%D9%88_PDF-dc2626?style=for-the-badge" alt="افتح PowerPoint و PDF"></a></p>
 
 **🎧 أدوات الصوت**
 
-<p><a href="https://edu-11245.github.io/ETO-EDUCATION/#mp3-to-mp4"><img src="https://img.shields.io/badge/%D8%A7%D9%81%D8%AA%D8%AD-MP3_%D8%A5%D9%84%D9%89_MP4-ea580c?style=for-the-badge" alt="افتح MP3 إلى MP4"></a> <a href="https://edu-11245.github.io/ETO-EDUCATION/#mp4-to-mp3"><img src="https://img.shields.io/badge/%D8%A7%D9%81%D8%AA%D8%AD-MP4_%D8%A5%D9%84%D9%89_MP3-ea580c?style=for-the-badge" alt="افتح MP4 إلى MP3"></a> <a href="https://edu-11245.github.io/ETO-EDUCATION/#mp3-to-wav"><img src="https://img.shields.io/badge/%D8%A7%D9%81%D8%AA%D8%AD-MP3_%D8%A5%D9%84%D9%89_WAV-ea580c?style=for-the-badge" alt="افتح MP3 إلى WAV"></a> <a href="https://edu-11245.github.io/ETO-EDUCATION/#wav-to-mp3"><img src="https://img.shields.io/badge/%D8%A7%D9%81%D8%AA%D8%AD-WAV_%D8%A5%D9%84%D9%89_MP3-ea580c?style=for-the-badge" alt="افتح WAV إلى MP3"></a> <a href="https://edu-11245.github.io/ETO-EDUCATION/#mp3-to-ogg"><img src="https://img.shields.io/badge/%D8%A7%D9%81%D8%AA%D8%AD-MP3_%D8%A5%D9%84%D9%89_OGG-ea580c?style=for-the-badge" alt="افتح MP3 إلى OGG"></a> <a href="https://edu-11245.github.io/ETO-EDUCATION/#ogg-to-mp3"><img src="https://img.shields.io/badge/%D8%A7%D9%81%D8%AA%D8%AD-OGG_%D8%A5%D9%84%D9%89_MP3-ea580c?style=for-the-badge" alt="افتح OGG إلى MP3"></a></p>
+<p><a href="https://edu-11245.github.io/www.eto.education/#mp3-to-mp4"><img src="https://img.shields.io/badge/%D8%A7%D9%81%D8%AA%D8%AD-MP3_%D8%A5%D9%84%D9%89_MP4-ea580c?style=for-the-badge" alt="افتح MP3 إلى MP4"></a> <a href="https://edu-11245.github.io/www.eto.education/#mp4-to-mp3"><img src="https://img.shields.io/badge/%D8%A7%D9%81%D8%AA%D8%AD-MP4_%D8%A5%D9%84%D9%89_MP3-ea580c?style=for-the-badge" alt="افتح MP4 إلى MP3"></a> <a href="https://edu-11245.github.io/www.eto.education/#mp3-to-wav"><img src="https://img.shields.io/badge/%D8%A7%D9%81%D8%AA%D8%AD-MP3_%D8%A5%D9%84%D9%89_WAV-ea580c?style=for-the-badge" alt="افتح MP3 إلى WAV"></a> <a href="https://edu-11245.github.io/www.eto.education/#wav-to-mp3"><img src="https://img.shields.io/badge/%D8%A7%D9%81%D8%AA%D8%AD-WAV_%D8%A5%D9%84%D9%89_MP3-ea580c?style=for-the-badge" alt="افتح WAV إلى MP3"></a> <a href="https://edu-11245.github.io/www.eto.education/#mp3-to-ogg"><img src="https://img.shields.io/badge/%D8%A7%D9%81%D8%AA%D8%AD-MP3_%D8%A5%D9%84%D9%89_OGG-ea580c?style=for-the-badge" alt="افتح MP3 إلى OGG"></a> <a href="https://edu-11245.github.io/www.eto.education/#ogg-to-mp3"><img src="https://img.shields.io/badge/%D8%A7%D9%81%D8%AA%D8%AD-OGG_%D8%A5%D9%84%D9%89_MP3-ea580c?style=for-the-badge" alt="افتح OGG إلى MP3"></a></p>
 
 **🔬 أخرى**
 
-<p><a href="https://edu-11245.github.io/ETO-EDUCATION/#edu-tools"><img src="https://img.shields.io/badge/%D8%A7%D9%81%D8%AA%D8%AD-%D8%A7%D9%84%D8%A3%D8%AF%D9%88%D8%A7%D8%AA_%D8%A7%D9%84%D8%AA%D8%B9%D9%84%D9%8A%D9%85%D9%8A%D8%A9-0d9488?style=for-the-badge" alt="افتح الأدوات التعليمية"></a> <a href="https://edu-11245.github.io/ETO-EDUCATION/#islamic"><img src="https://img.shields.io/badge/%D8%A7%D9%81%D8%AA%D8%AD-%D8%A7%D9%84%D8%B1%D9%83%D9%86_%D8%A7%D9%84%D8%AF%D9%8A%D9%86%D9%8A-047857?style=for-the-badge" alt="افتح الركن الديني"></a> <a href="https://edu-11245.github.io/ETO-EDUCATION/Religion/prayer-times/"><img src="https://img.shields.io/badge/%D8%A7%D9%81%D8%AA%D8%AD-%D9%85%D9%88%D8%A7%D9%82%D9%8A%D8%AA_%D8%A7%D9%84%D8%B5%D9%84%D8%A7%D8%A9-059669?style=for-the-badge" alt="افتح مواقيت الصلاة"></a> <a href="https://edu-11245.github.io/ETO-EDUCATION/#eto-dev"><img src="https://img.shields.io/badge/%D8%A7%D9%81%D8%AA%D8%AD-%D8%A7%D9%84%D9%85%D8%B7%D9%88%D9%91%D8%B1-334155?style=for-the-badge" alt="افتح المطوّر"></a></p>
+<p><a href="https://edu-11245.github.io/www.eto.education/#edu-tools"><img src="https://img.shields.io/badge/%D8%A7%D9%81%D8%AA%D8%AD-%D8%A7%D9%84%D8%A3%D8%AF%D9%88%D8%A7%D8%AA_%D8%A7%D9%84%D8%AA%D8%B9%D9%84%D9%8A%D9%85%D9%8A%D8%A9-0d9488?style=for-the-badge" alt="افتح الأدوات التعليمية"></a> <a href="https://edu-11245.github.io/www.eto.education/#islamic"><img src="https://img.shields.io/badge/%D8%A7%D9%81%D8%AA%D8%AD-%D8%A7%D9%84%D8%B1%D9%83%D9%86_%D8%A7%D9%84%D8%AF%D9%8A%D9%86%D9%8A-047857?style=for-the-badge" alt="افتح الركن الديني"></a> <a href="https://edu-11245.github.io/www.eto.education/Religion/prayer-times/"><img src="https://img.shields.io/badge/%D8%A7%D9%81%D8%AA%D8%AD-%D9%85%D9%88%D8%A7%D9%82%D9%8A%D8%AA_%D8%A7%D9%84%D8%B5%D9%84%D8%A7%D8%A9-059669?style=for-the-badge" alt="افتح مواقيت الصلاة"></a> <a href="https://edu-11245.github.io/www.eto.education/#eto-dev"><img src="https://img.shields.io/badge/%D8%A7%D9%81%D8%AA%D8%AD-%D8%A7%D9%84%D9%85%D8%B7%D9%88%D9%91%D8%B1-334155?style=for-the-badge" alt="افتح المطوّر"></a></p>
 
 ---
 
@@ -677,7 +677,7 @@
 <p align="center"><i>صل ع النبي. بالتوفيق يارب.</i></p>
 
 <p align="center">
-<a href="https://edu-11245.github.io/ETO-EDUCATION/"><img src="https://img.shields.io/badge/%D8%A7%D8%A8%D8%AF%D8%A3_%D8%AF%D9%84%D9%88%D9%82%D8%AA%D9%8A-ETO.Edu-2563eb?style=for-the-badge" alt="ابدأ دلوقتي ETO.Edu"></a>
+<a href="https://edu-11245.github.io/www.eto.education/"><img src="https://img.shields.io/badge/%D8%A7%D8%A8%D8%AF%D8%A3_%D8%AF%D9%84%D9%88%D9%82%D8%AA%D9%8A-ETO.Edu-2563eb?style=for-the-badge" alt="ابدأ دلوقتي ETO.Edu"></a>
 </p>
 
 </div>
