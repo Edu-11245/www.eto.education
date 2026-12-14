@@ -1,7 +1,3 @@
-/* =====================================================================
-   Religion/religion.js — بيرسم كروت الركن الديني ويفتح كل صفحة فل-سكرين.
-   بيتحمّل بسطر واحد في index.html:  <script src="./Religion/religion.js" defer></script>
-   ===================================================================== */
 (function () {
   'use strict';
   var script = document.currentScript;
@@ -102,7 +98,6 @@
     s.src = BASE + 'pages.js?v=' + Date.now();
     s.onload = function () {
       PAGES = window.ETO_RELIGION_PAGES || []; render();
-      /* لينك مباشر للصفحة: ?religion=ID  — بيفتحها تلقائي ويشيل الباراميتر من اللينك */
       try {
         var q = new URLSearchParams(location.search), want = q.get('religion');
         if (want) { q.delete('religion'); history.replaceState(history.state, '', location.pathname + (q.toString() ? '?' + q : '') + location.hash); open(want); }
