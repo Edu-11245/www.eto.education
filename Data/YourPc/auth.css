@@ -105,3 +105,84 @@
 .au-lamp.fl .lb,.au-lamp.fl .lf,.au-lamp.fl .au-halo,.au.fl .au-card:after,.au.fl .au-card:before,.au.fl .au-sky:after{animation:none}
 .au-lamp .lb,.au-lamp .lf,.au-lamp .au-halo,.au-card:after,.au-card:before,.au-card,.au-sky:after{transition-duration:.01s;transition-delay:0s}
 }
+
+/* ===== v6: تبويبات الدخول، إظهار الباسورد، قوة الباسورد، خطوات البيانات، اختيار الدراسة ===== */
+.au-tabs{display:grid;grid-template-columns:1fr 1fr;gap:4px;padding:4px;border-radius:13px;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.08)}
+.au-tabs button{font:800 13px Cairo,sans-serif;border:0;border-radius:10px;padding:8px 6px;background:transparent;color:#94a3b8;cursor:pointer;transition:background .2s,color .2s}
+.au-tabs button:hover{color:#e2e8f0}
+.au-tabs button.on{background:#2563eb;color:#fff;box-shadow:0 6px 16px -8px #2563eb}
+.au-pwr{position:relative;display:block}
+.au-pwr input{padding-right:40px}
+.au-eye{position:absolute;top:0;bottom:0;right:4px;width:34px;border:0;background:none;color:#94a3b8;cursor:pointer;border-radius:9px;font-size:14px}
+.au-eye:hover{color:#e2e8f0;background:rgba(255,255,255,.07)}
+.au-str{display:grid;grid-template-columns:repeat(4,1fr);gap:5px;align-items:center;margin-top:-4px}
+.au-str i{height:4px;border-radius:3px;background:rgba(255,255,255,.12);transition:background .25s}
+.au-str span{grid-column:1/-1;font-size:11.5px;font-weight:700;color:#94a3b8}
+.au-str[data-s="1"] i:nth-child(-n+1){background:#ef4444}
+.au-str[data-s="2"] i:nth-child(-n+2){background:#f59e0b}
+.au-str[data-s="3"] i:nth-child(-n+3){background:#84cc16}
+.au-str[data-s="4"] i{background:#22c55e}
+.au-steps{display:flex;gap:6px;justify-content:center}
+.au-steps i{width:34px;height:5px;border-radius:3px;background:rgba(255,255,255,.14);transition:background .3s}
+.au-steps i.on{background:#3b82f6}
+.au-stl{text-align:center;font-size:12px;font-weight:800;color:#7fb0ff;margin-top:-4px}
+.au-two{display:grid;grid-template-columns:1fr 1.6fr;gap:10px}
+.au-row{display:flex;flex-direction:column;gap:8px}
+.au-dlg-w{max-width:440px}
+
+.st{display:flex;flex-direction:column;gap:10px}
+.st-g{display:flex;flex-direction:column;gap:8px;max-height:260px;overflow:auto;padding:2px;scrollbar-width:thin}
+.st-o{position:relative;display:flex;align-items:center;gap:12px;text-align:start;width:100%;padding:11px 12px;border-radius:14px;border:1.5px solid rgba(255,255,255,.1);background:rgba(255,255,255,.04);color:#e2e8f0;font-family:Cairo,sans-serif;cursor:pointer;transition:border-color .2s,background .2s,transform .2s}
+.st-o:hover{background:rgba(255,255,255,.08);transform:translateY(-1px)}
+.st-i{flex:none;width:40px;height:40px;border-radius:12px;display:grid;place-items:center;font-size:18px;color:var(--c,#60a5fa);background:color-mix(in srgb,var(--c,#2563eb) 18%,transparent);border:1px solid color-mix(in srgb,var(--c,#2563eb) 35%,transparent)}
+.st-t{display:flex;flex-direction:column;min-width:0;flex:1}
+.st-t b{font-size:14px;font-weight:900;color:#f1f5f9}
+.st-t small{font-size:11.5px;font-weight:700;color:#94a3b8}
+.st-k{font-size:18px;color:#3b82f6;opacity:0;transform:scale(.6);transition:opacity .2s,transform .2s}
+.st-o.on{border-color:var(--c,#3b82f6);background:color-mix(in srgb,var(--c,#3b82f6) 14%,transparent)}
+.st-o.on .st-k{opacity:1;transform:none;color:var(--c,#3b82f6)}
+.st-y{display:flex;flex-direction:column;gap:6px;animation:au-sw .35s cubic-bezier(.2,.8,.2,1)}
+.st-y small{font-size:12px;font-weight:800;color:#94a3b8}
+.st-yg{display:flex;flex-wrap:wrap;gap:6px}
+.st-yb{font:800 12.5px Cairo,sans-serif;padding:7px 14px;border-radius:999px;border:1.5px solid rgba(255,255,255,.14);background:transparent;color:#cbd5e1;cursor:pointer;transition:background .2s,border-color .2s}
+.st-yb:hover{background:rgba(255,255,255,.08)}
+.st-yb.on{background:#2563eb;border-color:#2563eb;color:#fff}
+@media (max-width:520px){.au-two{grid-template-columns:1fr}.st-g{max-height:220px}}
+@media (prefers-reduced-motion:reduce){.st-o,.st-k,.au-tabs button,.au-steps i{transition:none}.st-y{animation:none}}
+
+/* ===== v7: الشاشة بتملا المساحة كلها (من غير الشريط الأسود تحت) + شكل أحسن ===== */
+#pc-box .au,.au.au-full{height:100%;min-height:max(540px,100%);border-radius:0}
+.au{min-height:100%}
+.au-sky{background:radial-gradient(800px 520px at 28% 70%,#1a2b52 0,transparent 70%),radial-gradient(900px 600px at 80% 0,#1c2f66 0,transparent 62%),radial-gradient(700px 500px at 100% 100%,#251a4d 0,transparent 65%),#080d1a}
+.au-in{padding:clamp(14px,3vw,36px)}
+.au-scene{height:min(100%,520px);max-width:48%}
+.au-side{width:min(410px,100%)}
+.au-card{padding:28px 26px;gap:13px;border-radius:24px;background:linear-gradient(165deg,rgba(30,44,82,.92),rgba(13,20,40,.96));border:1px solid rgba(148,170,220,.2);box-shadow:0 40px 90px -35px #000,0 0 0 1px rgba(255,255,255,.03) inset,0 1px 0 rgba(255,255,255,.08) inset}
+.au.on .au-card{border-color:rgba(160,185,240,.38);box-shadow:0 40px 90px -35px #000,0 0 60px -20px rgba(255,200,130,.25),0 1px 0 rgba(255,255,255,.1) inset}
+.au-logo{width:56px;height:56px;border-radius:18px;background:linear-gradient(145deg,#3b82f6,#7c3aed);border:0;color:#fff;box-shadow:0 12px 28px -10px #4f46e5;font-size:23px}
+.au-card h2{font-size:23px;letter-spacing:-.01em}
+.au-card input,.au-card select{padding:12px 14px;border-radius:13px;background:rgba(255,255,255,.055);border-color:rgba(255,255,255,.12)}
+.au-card input::placeholder{color:#64748b}
+.au-card input:hover,.au-card select:hover{border-color:rgba(255,255,255,.22)}
+.au-go{background:linear-gradient(135deg,#2563eb,#4f46e5);padding:13px 14px;border-radius:13px;font-size:15px;box-shadow:0 14px 28px -14px #3b5bf0;transition:transform .15s,box-shadow .2s,filter .2s}
+.au-go:hover{transform:translateY(-1px);box-shadow:0 18px 32px -14px #4f6bff}
+.au-go:active{transform:none}
+.au-go:disabled{opacity:.7;transform:none}
+.au-g{padding:12px 14px;border-radius:13px}
+.au-tabs{border-radius:15px}
+.au-tabs button.on{background:linear-gradient(135deg,#2563eb,#4f46e5)}
+.au-card button:focus-visible,.au-card input:focus-visible,.au-card select:focus-visible{outline:2px solid #93c5fd;outline-offset:2px}
+.au-card.au-swap{animation:au-sw .5s cubic-bezier(.2,.8,.2,1)}
+/* نجوم خفيفة في الخلفية */
+.au-sky:before{content:"";position:absolute;inset:0;opacity:.55;background-image:radial-gradient(1.2px 1.2px at 12% 18%,#fff,transparent),radial-gradient(1px 1px at 28% 8%,#cbd5e1,transparent),radial-gradient(1.4px 1.4px at 46% 22%,#fff,transparent),radial-gradient(1px 1px at 63% 12%,#e2e8f0,transparent),radial-gradient(1.2px 1.2px at 78% 26%,#fff,transparent),radial-gradient(1px 1px at 90% 10%,#cbd5e1,transparent),radial-gradient(1px 1px at 6% 44%,#e2e8f0,transparent),radial-gradient(1.2px 1.2px at 93% 48%,#fff,transparent)}
+@media (max-width:760px){
+  .au-in{flex-direction:column;justify-content:flex-start;gap:6px;overflow:auto;padding:14px}
+  .au-scene{height:190px;max-width:none;width:auto;flex:none}
+  .au-side{width:min(420px,100%);max-height:none;overflow:visible}
+  .au-card{padding:22px 18px}
+}
+@media (max-height:620px) and (min-width:761px){.au-scene{height:min(100%,380px)}.au-card{padding:20px 22px;gap:10px}}
+.au-in{align-items:center;padding-bottom:0}
+.au-scene{align-self:flex-end}
+.au-side{align-self:center;margin-bottom:clamp(14px,3vw,36px)}
+@media (max-width:760px){.au-scene{align-self:center}.au-side{margin-bottom:0}}

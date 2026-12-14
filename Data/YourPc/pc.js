@@ -11,11 +11,15 @@
   };
   var esc = function (s) { return String(s == null ? '' : s).replace(/[&<>"']/g, function (m) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[m]; }); };
 
+  function loadYf() {
+    if (window.EtoYF) return Promise.resolve();
+    return new Promise(function (res) { var x = document.createElement('script'); x.src = BASE + 'yourfiles.js?v=2'; x.onload = res; x.onerror = res; document.head.appendChild(x); });
+  }
   function loadSim() {
     if (window.PySim) return Promise.resolve();
     if (simP) return simP;
     simP = new Promise(function (res) {
-      var x = document.createElement('script'); x.src = BASE + 'sim.js?v=12';
+      var x = document.createElement('script'); x.src = BASE + 'sim.js?v=18';
       x.onload = res; x.onerror = function () { simP = null; res(); }; document.head.appendChild(x);
     });
     return simP;
@@ -24,7 +28,7 @@
     if (window.EtoAuth) return Promise.resolve();
     if (authP) return authP;
     function sc(src) { return new Promise(function (res) { var x = document.createElement('script'); x.src = src; x.onload = res; x.onerror = function () { x.remove(); res(); }; document.head.appendChild(x); }); }
-    authP = sc(BASE + 'config.js?v=1').then(function () { return sc(BASE + 'auth.js?v=4'); }).then(function () { if (!window.EtoAuth) authP = null; });
+    authP = sc(BASE + 'config.js?v=1').then(function () { return sc(BASE + 'auth.js?v=6'); }).then(function () { if (!window.EtoAuth) authP = null; });
     return authP;
   }
   function osNow() {
@@ -46,7 +50,7 @@
       '<button class="pc-top-back" type="button" onclick="goBackPage()"><i class="fa-solid fa-arrow-right"></i><span>رجوع</span></button>' +
       '<div id="pc-box"><div class="pc-loading">جاري تجهيز الجهاز...</div></div>';
     var box = document.getElementById('pc-box');
-    loadSim().then(function () {
+    loadYf().then(loadSim).then(function () {
       if (tok !== S.token) return;
       if (!window.PySim) { box.innerHTML = '<div class="pc-loading">مش قادر أحمّل الجهاز. اتأكد من الاتصال وجرّب تاني.</div>'; return; }
       return loadAuth().then(function () {
@@ -61,15 +65,13 @@
     function start(acc) {
       var tb = root.querySelector('.pc-top-back'); if (tb) tb.remove(); /* من هنا زرار الرجوع في شريط الجهاز */
       box.innerHTML = '';
-      S.sim = window.PySim.mount(box, FREE, { os: osNow(), page: true });
-      var hb = box.querySelector('.sx-hb');
-      if (hb && acc) {
-        var pr = acc.profile, ini = esc((pr.name || '?').trim().charAt(0));
-        hb.insertAdjacentHTML('afterbegin', '<button class="pc-acc" title="تسجيل الخروج"><b>' + (pr.photo ? '<img src="' + esc(pr.photo) + '" alt="">' : ini) + '</b><span>' + esc(pr.name) + '</span><i class="fa-solid fa-right-from-bracket"></i></button>');
-        hb.querySelector('.pc-acc').onclick = function () { window.EtoAuth.signOut(function () { window.loadYourPc(); }); };
-      }
-      if (hb) hb.insertAdjacentHTML('afterbegin', '<button class="pc-back" onclick="goBackPage()"><i class="fa-solid fa-arrow-right"></i><span>رجوع</span></button>');
-      else root.insertAdjacentHTML('afterbegin', '<button class="pc-top-back" type="button" onclick="goBackPage()"><i class="fa-solid fa-arrow-right"></i><span>رجوع</span></button>');
+      var pf = (acc && acc.profile) || {};
+      var accObj = acc ? { name: pf.name || '', email: pf.email || (acc.user && acc.user.email) || '', photo: pf.photo || '', age: pf.age || '', job: pf.job || '', year: pf.year || '',
+        studyName: window.EtoAuth.studyName ? window.EtoAuth.studyName(pf.study) : '', studyOf: window.EtoAuth.studyName,
+        onBack: function () { if (window.goBackPage) window.goBackPage(); },
+        onOut: function () { window.EtoAuth.signOut(function () { window.loadYourPc(); }); } } : null;
+      S.sim = window.PySim.mount(box, FREE, { os: osNow(), page: true, account: accObj, yf: { study: pf.study || '', year: pf.year || '' },
+        onStudy: function () { return window.EtoAuth.pickStudy(pf).then(function (v) { if (v) { pf.study = v.study; pf.year = v.year; } return v; }); } });
     }
   };
 })();

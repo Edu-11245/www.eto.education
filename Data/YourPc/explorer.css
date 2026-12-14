@@ -1,0 +1,291 @@
+/* ===== File Explorer + Your Files (E:) + معاينة الملفات ===== */
+.xe{font-family:'Segoe UI',Inter,system-ui,sans-serif}
+.xe-cb{display:flex;align-items:center;gap:4px;padding:6px 10px;background:#25252a;border-bottom:1px solid #303036;overflow-x:auto;scrollbar-width:none}
+.xe-cb::-webkit-scrollbar{display:none}
+.xe-cb button{display:inline-flex;align-items:center;gap:6px;height:30px;padding:0 10px;border:0;border-radius:6px;background:transparent;color:#e5e7eb;font:500 12.5px 'Segoe UI',Inter,sans-serif;white-space:nowrap;cursor:pointer;transition:background .15s}
+.xe-cb button:hover{background:rgba(255,255,255,.09)}
+.xe-cb button:active{background:rgba(255,255,255,.15)}
+.xe-cb button.off{opacity:.4;pointer-events:none}
+.xe-cb button i{font-size:12px}
+.xe-cb .sp{flex:1}
+.xe-cb .xe-vw{border-inline-start:1px solid #3a3a42;border-radius:0 6px 6px 0;margin-inline-start:6px;padding-inline-start:12px}
+.xe-mid{flex:1;display:flex;min-height:0}
+.xe-mid .xe-body{flex:1;min-width:0}
+
+/* القايمة الجانبية */
+.xe-nav{width:176px;flex:none;padding:10px 8px;background:#202024;border-inline-end:1px solid #303036;overflow:auto}
+.xe-nav h5{margin:2px 8px 8px;font:600 11px 'Segoe UI',Inter,sans-serif;letter-spacing:.04em;text-transform:uppercase;color:#8b8b95}
+.xn-i{display:flex;align-items:center;gap:10px;padding:7px 10px;border-radius:6px;font-size:12.5px;color:#d4d4d8;cursor:pointer;transition:background .15s}
+.xn-i i{width:16px;text-align:center;color:#9ca3af;font-size:13px}
+.xn-i.yf i{color:#34d399}
+.xn-i:hover{background:rgba(255,255,255,.07)}
+.xn-i.on{background:rgba(76,194,255,.16);color:#fff;box-shadow:inset 3px 0 0 #4cc2ff}
+.xn-i span{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+
+/* عرض الأيقونات */
+.xe-g{display:grid;grid-template-columns:repeat(auto-fill,minmax(112px,1fr));gap:6px;align-content:start}
+.xf{display:flex;flex-direction:column;align-items:center;gap:6px;padding:10px 6px 8px;border-radius:8px;text-align:center;cursor:default;border:1px solid transparent;transition:background .12s}
+.xf:hover{background:rgba(255,255,255,.06)}
+.xf.sel{background:rgba(76,194,255,.2);border-color:rgba(76,194,255,.45)}
+.xf.cut{opacity:.5}
+.xi{font-size:34px;line-height:1}
+.xn{display:flex;flex-direction:column;align-items:center;gap:2px;min-width:0;max-width:100%}
+.xn b{font:500 12px/1.35 'Segoe UI',Inter,sans-serif;word-break:break-word;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
+.xn small{font-size:10.5px;color:#9ca3af}
+/* عرض القايمة */
+.xe-g.xe-l{display:flex;flex-direction:column;gap:1px}
+.xe-l .xf{flex-direction:row;align-items:center;gap:12px;padding:6px 10px;text-align:start;border-radius:6px}
+.xe-l .xi{font-size:18px;width:24px;text-align:center}
+.xe-l .xn{flex:1;flex-direction:row;justify-content:space-between;align-items:center;gap:14px}
+.xe-l .xn b{-webkit-line-clamp:1;font-weight:500}
+.xe-l .xn small{white-space:nowrap;min-width:64px;text-align:end}
+.sx-empty p{max-width:320px;margin-inline:auto;line-height:1.7}
+
+/* كارت درايف Your Files */
+.sx-drv.sel{outline:2px solid #4cc2ff;outline-offset:-2px}
+.sx-drv.yf .bar i{background:linear-gradient(90deg,#34d399,#2dd4bf)}
+.sx-drv.yf>i{color:#34d399}
+.sx-drv{cursor:default}
+.sx-xs{align-items:center}
+
+/* نافذة المعاينة */
+.sx-vw{position:absolute;inset:3% 4% 58px;display:flex;flex-direction:column;border-radius:12px;overflow:hidden;background:#1c1c20;box-shadow:0 30px 80px rgba(0,0,0,.6),0 0 0 1px rgba(255,255,255,.1);outline:none;animation:vwIn .18s ease-out}
+@keyframes vwIn{from{opacity:0;transform:translateY(14px) scale(.98)}to{opacity:1;transform:none}}
+.vw-h{display:flex;align-items:center;gap:6px;padding:8px 10px 8px 14px;background:#25252a;border-bottom:1px solid #303036;color:#e5e7eb}
+.vw-t{flex:1;min-width:0;display:flex;align-items:center;gap:10px;font:600 12.5px 'Segoe UI',Inter,sans-serif}
+.vw-t b{font-weight:600;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;direction:auto}
+.vw-t i{color:#f87171}
+.vw-h button{width:32px;height:30px;display:grid;place-items:center;border:0;border-radius:6px;background:transparent;color:#cbd5e1;cursor:pointer}
+.vw-h button:hover{background:rgba(255,255,255,.1)}
+.vw-h button[data-a=x]:hover{background:#e5484d;color:#fff}
+.vw-b{position:relative;flex:1;min-height:0;background:#0f0f12}
+.vw-b iframe{position:absolute;inset:0;width:100%;height:100%;border:0;background:#fff}
+.vw-ld{position:absolute;inset:0;display:grid;place-content:center;gap:10px;justify-items:center;color:#9ca3af;font:600 13px 'Segoe UI',Inter,sans-serif;pointer-events:none;z-index:1}
+.vw-ld i{font-size:22px;animation:vwSp 1s linear infinite}
+@keyframes vwSp{to{transform:rotate(360deg)}}
+
+/* لايت مود */
+.sx-light .xe-cb{background:#f3f4f6;border-color:#e5e7eb}
+.sx-light .xe-cb button{color:#1f2937}
+.sx-light .xe-cb button:hover{background:rgba(0,0,0,.07)}
+.sx-light .xe-cb .xe-vw{border-color:#d1d5db}
+.sx-light .xe-nav{background:#f8f9fb;border-color:#e5e7eb}
+.sx-light .xe-nav h5{color:#6b7280}
+.sx-light .xn-i{color:#374151}
+.sx-light .xn-i i{color:#6b7280}
+.sx-light .xn-i.yf i{color:#059669}
+.sx-light .xn-i:hover{background:rgba(0,0,0,.06)}
+.sx-light .xn-i.on{background:rgba(0,120,212,.12);color:#111827;box-shadow:inset 3px 0 0 #0078d4}
+.sx-light .xf:hover{background:rgba(0,0,0,.05)}
+.sx-light .xf.sel{background:rgba(0,120,212,.14);border-color:rgba(0,120,212,.4)}
+.sx-light .xn small{color:#6b7280}
+.sx-light .sx-drv.sel{outline-color:#0078d4}
+.sx-light .sx-drv.yf>i{color:#059669}
+.sx-light .sx-vw{background:#fff;box-shadow:0 30px 70px rgba(15,23,42,.35),0 0 0 1px rgba(15,23,42,.12)}
+.sx-light .vw-h{background:#f3f4f6;border-color:#e5e7eb;color:#111827}
+.sx-light .vw-h button{color:#475569}
+.sx-light .vw-h button:hover{background:rgba(0,0,0,.08)}
+.sx-light .vw-b{background:#f1f5f9}
+
+/* موبايل */
+@media (max-width:640px){
+  .xe-nav{display:none}
+  .xe-g{grid-template-columns:repeat(auto-fill,minmax(92px,1fr))}
+  .sx-vw{inset:0;border-radius:0}
+}
+@media (prefers-reduced-motion:reduce){.sx-vw,.vw-ld i{animation:none!important}.xn-i,.xf,.xe-cb button{transition:none!important}}
+.xe .sx-sr{min-width:0;flex:0 1 190px}.xe-q{width:100%;min-width:0;background:transparent;border:0;outline:0;color:inherit;font:inherit}
+.xe .sx-ad{display:flex;align-items:center;gap:2px;min-width:0;flex:1;overflow:hidden;white-space:nowrap}
+.xe .sx-ad>i{flex:none;margin-inline-end:4px}
+.xe .sx-ad em{flex:0 1 auto;min-width:0;max-width:150px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-style:normal;padding:3px 6px;border-radius:5px;cursor:pointer}
+.xe .sx-ad em:hover{background:rgba(127,127,127,.18)}
+.xe .sx-ad .sp{flex:none;opacity:.5}
+
+/* ===== نوافذ الحوار (New folder / Rename / Delete / Properties / Open / Save As) ===== */
+.sx-dlg{position:absolute;inset:0;z-index:99990;display:grid;place-items:center;padding:16px;background:rgba(0,0,0,.4);animation:dlIn .15s ease-out}
+@keyframes dlIn{from{opacity:0}to{opacity:1}}
+.dl-card{width:min(420px,100%);max-height:100%;display:flex;flex-direction:column;border-radius:12px;overflow:hidden;background:#25252a;color:#e5e7eb;box-shadow:0 30px 80px rgba(0,0,0,.6),0 0 0 1px rgba(255,255,255,.1);font:13px 'Segoe UI',Inter,sans-serif;animation:dlPop .18s cubic-bezier(.2,.8,.2,1)}
+@keyframes dlPop{from{opacity:0;transform:translateY(10px) scale(.97)}to{opacity:1;transform:none}}
+.dl-card.dl-wide{width:min(560px,100%);height:min(420px,100%)}
+.dl-h{padding:14px 18px;font-weight:600;font-size:14px;border-bottom:1px solid #35353c}
+.dl-b{padding:16px 18px;line-height:1.6;overflow:auto}
+.dl-b p{margin:0 0 8px}
+.dl-in{width:100%;box-sizing:border-box;margin-top:10px;padding:9px 11px;border-radius:7px;border:1px solid #4a4a54;background:#1a1a1e;color:inherit;font:inherit;outline:0}
+.dl-in:focus{border-color:#4cc2ff;box-shadow:0 0 0 2px rgba(76,194,255,.25)}
+.dl-f{display:flex;justify-content:flex-end;gap:8px;padding:12px 18px;background:#1f1f24;border-top:1px solid #35353c}
+.dl-btn{min-width:84px;padding:7px 16px;border-radius:7px;border:1px solid #4a4a54;background:#33333a;color:#e5e7eb;font:500 13px 'Segoe UI',Inter,sans-serif;cursor:pointer;transition:background .15s}
+.dl-btn:hover{background:#3d3d46}
+.dl-btn.pri{background:#4cc2ff;border-color:#4cc2ff;color:#04202e;font-weight:600}
+.dl-btn.pri:hover{background:#6cd0ff}
+.dl-btn:focus-visible{outline:2px solid #4cc2ff;outline-offset:2px}
+.dl-tb{width:100%;border-collapse:collapse}
+.dl-tb td{padding:6px 4px;border-bottom:1px solid #35353c;vertical-align:top}
+.dl-tb td:first-child{color:#9ca3af;width:36%}
+.dl-tb tr:last-child td{border-bottom:0}
+.dl-pa{padding:8px 18px;font-size:12px;color:#9ca3af;background:#1f1f24;border-bottom:1px solid #35353c;direction:ltr;text-align:left}
+.dl-ls{flex:1;min-height:0;overflow:auto;padding:6px}
+.dl-r{display:flex;align-items:center;gap:10px;padding:7px 12px;border-radius:6px;cursor:default}
+.dl-r:hover{background:rgba(255,255,255,.07)}
+.dl-r.on{background:rgba(76,194,255,.2)}
+.dl-r.dim{opacity:.45}
+.dl-r i{width:18px;text-align:center}
+.dl-e{padding:30px;text-align:center;color:#9ca3af}
+.dl-nm{display:flex;align-items:center;gap:10px;padding:10px 18px;border-top:1px solid #35353c}
+.dl-nm span{color:#9ca3af;white-space:nowrap}
+.dl-nm .dl-in{margin:0}
+.vw-ld.bad{color:#fca5a5}.vw-ld.bad i{animation:none}
+.sx-light .dl-card{background:#fff;color:#111827;box-shadow:0 30px 70px rgba(15,23,42,.35),0 0 0 1px rgba(15,23,42,.12)}
+.sx-light .dl-h{border-color:#e5e7eb}
+.sx-light .dl-in{background:#f9fafb;border-color:#d1d5db}
+.sx-light .dl-f,.sx-light .dl-pa{background:#f3f4f6;border-color:#e5e7eb}
+.sx-light .dl-btn{background:#f3f4f6;border-color:#d1d5db;color:#111827}
+.sx-light .dl-btn:hover{background:#e5e7eb}
+.sx-light .dl-btn.pri{background:#0078d4;border-color:#0078d4;color:#fff}
+.sx-light .dl-tb td{border-color:#e5e7eb}
+.sx-light .dl-tb td:first-child,.sx-light .dl-pa,.sx-light .dl-e,.sx-light .dl-nm span{color:#6b7280}
+.sx-light .dl-nm{border-color:#e5e7eb}
+.sx-light .dl-r:hover{background:rgba(0,0,0,.05)}
+.sx-light .dl-r.on{background:rgba(0,120,212,.14)}
+@media (prefers-reduced-motion:reduce){.sx-dlg,.dl-card{animation:none}}
+
+/* عارض PDF */
+.vw-pdf{position:absolute;inset:0;overflow:auto;padding:14px 0 70px;display:flex;flex-direction:column;align-items:center;gap:12px;background:#2b2b31;scrollbar-width:thin}
+.vw-pg{flex:none;background:#fff;box-shadow:0 4px 18px rgba(0,0,0,.45);position:relative}
+.vw-pg canvas{display:block}
+.vw-pb{position:absolute;left:50%;bottom:16px;transform:translateX(-50%);display:flex;align-items:center;gap:6px;padding:5px 8px;border-radius:999px;background:rgba(20,20,24,.88);color:#e5e7eb;font:600 12px 'Segoe UI',Inter,sans-serif;box-shadow:0 8px 24px rgba(0,0,0,.45);z-index:2}
+.vw-pb button{width:28px;height:28px;border:0;border-radius:50%;background:transparent;color:inherit;cursor:pointer}
+.vw-pb button:hover{background:rgba(255,255,255,.14)}
+.vw-pb span{min-width:42px;text-align:center}
+.vw-pn{border-inline-start:1px solid rgba(255,255,255,.2);padding-inline-start:10px;margin-inline-start:4px}
+
+/* ===== قايمة الكليك يمين (Context menu) ===== */
+.sx-cm{min-width:210px;padding:6px;border-radius:12px;background:rgba(36,36,42,.97);box-shadow:0 18px 44px rgba(0,0,0,.55),0 0 0 1px rgba(255,255,255,.09);font:13px 'Segoe UI',Inter,system-ui,sans-serif;color:#e5e7eb;user-select:none}
+.sx-cm ul{margin:0;padding:0;list-style:none}
+.sx-cm li{position:relative;display:flex;align-items:center;gap:11px;padding:8px 12px;border-radius:7px;font-size:13px;white-space:nowrap;cursor:default;transition:background .12s}
+.sx-cm li i{width:16px;text-align:center;font-size:13px;color:#a1a1aa}
+.sx-cm li span{flex:1}
+.sx-cm li kbd{font:11.5px 'Segoe UI',Inter,sans-serif;color:#8b8b95;margin-inline-start:18px}
+.sx-cm li.sub,.sx-cm li:hover>i{color:#e5e7eb}
+.sx-cm li:hover,.sx-cm li.has:hover{background:rgba(255,255,255,.1)}
+.sx-cm li.sep{height:1px;padding:0;margin:5px 8px;background:rgba(255,255,255,.1);pointer-events:none}
+.sx-cm li.dis{opacity:.4;pointer-events:none}
+.sx-cm li b.sub{margin-inline-start:auto;font-size:10px;color:#8b8b95}
+.sx-cm li>.sx-sub{display:none;position:absolute;top:-7px;left:calc(100% + 4px);min-width:200px;padding:6px;border-radius:12px;background:rgba(36,36,42,.98);box-shadow:0 18px 44px rgba(0,0,0,.55),0 0 0 1px rgba(255,255,255,.09);z-index:2}
+.sx-cm li.has:hover>.sx-sub{display:block;animation:sx-popin .12s both}
+.sx-cm.flip li>.sx-sub{left:auto;right:calc(100% + 4px)}
+.sx-light .sx-cm,.sx-light .sx-cm li>.sx-sub{background:rgba(255,255,255,.98);color:#111827;box-shadow:0 18px 44px rgba(15,23,42,.28),0 0 0 1px rgba(15,23,42,.1)}
+.sx-light .sx-cm li i{color:#6b7280}
+.sx-light .sx-cm li:hover{background:rgba(15,23,42,.07)}
+.sx-light .sx-cm li.sep{background:rgba(15,23,42,.1)}
+.sx-light .sx-cm li kbd,.sx-light .sx-cm li b.sub{color:#9ca3af}
+
+/* ===== أيقونات سطح المكتب: دايماً واضحة فوق الخلفية ===== */
+.sx-dis{--ic-pc:#7dd3fc;--ic-about:#fbbf24;--ic-bin:#e2e8f0;--ic-search:#60a5fa;--ic-set:#e2e8f0}
+.sx-di,.sx-light .sx-di{color:#fff;font-weight:600;text-shadow:0 1px 2px rgba(0,0,0,.9),0 0 8px rgba(0,0,0,.55);letter-spacing:.01em;line-height:1.3}
+.sx-di em{font-style:normal}
+.sx-dic{height:48px;font-size:38px;filter:drop-shadow(0 3px 5px rgba(0,0,0,.55))}
+.sx-light .sx-dic{filter:drop-shadow(0 3px 5px rgba(0,0,0,.55))}
+.sx-di:hover,.sx-light .sx-di:hover{background:rgba(255,255,255,.16)}
+.sx-di.sel,.sx-light .sx-di.sel{background:rgba(255,255,255,.26);border-color:rgba(255,255,255,.45)}
+
+/* ===== الإعدادات: شبكة الخلفيات ===== */
+.sx-sg{grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:12px;padding:18px}
+.sx-wth{padding:0;border-radius:12px;border:2px solid transparent;background:linear-gradient(145deg,#1e293b,#334155) center/cover no-repeat;box-shadow:0 4px 14px rgba(0,0,0,.25);transition:transform .18s,border-color .18s,box-shadow .18s;justify-content:flex-start;gap:0}
+.sx-wth:hover{transform:translateY(-2px);box-shadow:0 10px 22px rgba(0,0,0,.35);border-color:#60a5fa}
+.sx-wth.on{border-color:#4cc2ff;box-shadow:0 0 0 2px rgba(76,194,255,.35),0 10px 22px rgba(0,0,0,.3)}
+.sx-wth span{padding:20px 10px 8px;font-weight:600;font-size:11.5px;opacity:0;transform:translateY(6px);transition:opacity .18s,transform .18s}
+.sx-wth:hover span,.sx-wth.on span{opacity:1;transform:none}
+.sx-wth small{position:absolute;top:8px;right:8px;width:24px;height:24px;display:grid;place-items:center;padding:0;border-radius:50%;background:rgba(15,23,42,.8);color:#fff;font-size:11px}
+.sx-wth small.ck{background:#2563eb}
+.sx-wth.ld{animation:wthIn .35s ease-out}
+@keyframes wthIn{from{opacity:.4}to{opacity:1}}
+.sx-wth.up{background:rgba(127,127,127,.12);border:2px dashed rgba(127,127,127,.5);justify-content:center;box-shadow:none;gap:6px}
+.sx-wth.up:hover{background:rgba(96,165,250,.12);transform:none}
+.sx-wth.up span{opacity:1;transform:none;background:none}
+.sx-img-state{padding:30px 14px;line-height:1.8;font-weight:600;color:#9ca3af}
+.sx-light .sx-img-state{color:#6b7280}
+.sx-sg{grid-auto-rows:max-content;align-content:start}
+.sx-wth{width:100%;height:auto;min-height:0;flex:none}
+.sx-wth.up{aspect-ratio:16/10}
+
+/* ===== v6: نوافذ ناعمة + تاسك بار + متصفح ===== */
+.sx-vw{transition:opacity .2s ease,transform .26s cubic-bezier(.2,.8,.2,1),box-shadow .2s,inset .22s cubic-bezier(.2,.8,.2,1),border-radius .2s,visibility 0s;will-change:transform;transform-origin:50% 60%}
+.sx-vw.drag{transition:box-shadow .2s;box-shadow:0 40px 90px rgba(0,0,0,.7),0 0 0 1px rgba(255,255,255,.22);cursor:grabbing}
+.sx-vw.drag iframe,.sx-vw.drag .vw-pdf{pointer-events:none}
+.sx-vw .vw-h{cursor:default;user-select:none;touch-action:none}
+.sx-vw.max{inset:0 0 46px 0!important;border-radius:0;margin:0!important}
+.sx-vw.sl{inset:0 50% 46px 0!important;border-radius:0;margin:0!important}
+.sx-vw.sr{inset:0 0 46px 50%!important;border-radius:0;margin:0!important}
+.sx-vw.min{opacity:0;visibility:hidden;pointer-events:none;transform:translate(var(--mx,0),var(--my,200px)) scale(.12);transition:opacity .22s ease-in,transform .3s cubic-bezier(.5,0,.8,.4),visibility 0s .3s}
+.sx-vw.closing{opacity:0;transform:scale(.94);pointer-events:none;animation:none;transition:opacity .16s,transform .16s}
+.sx-vw .vw-h button[data-a=min]:hover,.sx-vw .vw-h button[data-a=max]:hover{background:rgba(255,255,255,.12)}
+.vw-nav{display:flex;align-items:center;gap:4px;padding:6px 8px;background:#1f1f24;border-bottom:1px solid #303036}
+.vw-nav button{width:30px;height:28px;display:grid;place-items:center;border:0;border-radius:6px;background:transparent;color:#cbd5e1;cursor:pointer;font-size:12px}
+.vw-nav button:hover:not(:disabled){background:rgba(255,255,255,.1)}
+.vw-nav button:disabled{opacity:.35;cursor:default}
+.vw-u{flex:1;min-width:0;height:28px;border-radius:14px;border:1px solid #3a3a42;background:#121216;color:#e5e7eb;padding:0 14px;font:12.5px 'Segoe UI',Inter,sans-serif;outline:none}
+.vw-u:focus{border-color:#4cc2ff;box-shadow:0 0 0 2px rgba(76,194,255,.25)}
+.vw-blk{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;text-align:center;padding:24px;color:#cbd5e1;background:radial-gradient(circle at 50% 30%,#23232b,#0f0f12)}
+.vw-blk>i{font-size:38px;color:#4cc2ff}.vw-blk b{font-size:16px;color:#fff}.vw-blk p{margin:0;max-width:360px;font-size:13px;line-height:1.6;opacity:.8}
+.vw-blk button{margin-top:6px;padding:9px 16px;border:0;border-radius:8px;background:linear-gradient(135deg,#2563eb,#7c3aed);color:#fff;font-weight:600;cursor:pointer;display:inline-flex;gap:8px;align-items:center}
+.sx-light .vw-nav{background:#f3f4f6;border-color:#e5e7eb}.sx-light .vw-nav button{color:#374151}.sx-light .vw-u{background:#fff;color:#111827;border-color:#d1d5db}
+/* أزرار الملفات المفتوحة في التاسك بار */
+.sx-tk{position:relative;width:38px;height:38px;border-radius:9px;display:grid;place-items:center;font-size:16px;color:#fff;cursor:pointer;animation:tbIn .28s cubic-bezier(.2,.9,.3,1.3);transition:background .18s,transform .15s}
+.sx-tk::after{content:"";position:absolute;bottom:2px;left:50%;width:6px;height:3px;margin-left:-3px;border-radius:3px;background:#9ca3af;transition:width .22s,margin .22s,background .2s}
+.sx-tk:hover{background:rgba(255,255,255,.12)}.sx-tk:active{transform:scale(.9)}
+.sx-tk.act{background:rgba(255,255,255,.14)}.sx-tk.act::after{width:14px;margin-left:-7px;background:#4cc2ff}
+.sx-tk.out{animation:tbOut .16s forwards}
+.sx-dock .sx-tk{width:44px;height:44px;border-radius:12px;background:linear-gradient(135deg,#374151,#0b0f19)}
+.sx-light .sx-tk{color:#111827}.sx-light .sx-tk:hover,.sx-light .sx-tk.act{background:rgba(15,23,42,.1)}
+@keyframes tbIn{from{opacity:0;transform:translateY(14px) scale(.5)}to{opacity:1;transform:none}}
+@keyframes tbOut{to{opacity:0;transform:scale(.4)}}
+/* فتح نوافذ النظام بحركة ناعمة */
+.sx-screen .sx-w.show{animation:wOpen .24s cubic-bezier(.2,.9,.3,1.1)}
+.sx-w.drag{box-shadow:0 36px 80px rgba(0,0,0,.65),0 0 0 1px rgba(255,255,255,.2)!important}
+.sx-w.drag iframe{pointer-events:none}
+@keyframes wOpen{from{opacity:0;transform:scale(.92) translateY(16px)}to{opacity:1;transform:none}}
+@media (prefers-reduced-motion:reduce){.sx-vw,.sx-tk,.sx-screen .sx-w.show{animation:none!important;transition:none!important}}
+
+/* ===== v7: ترتيب أيقونات الديسكتوب في أعمدة + زرار الباور + Show desktop ===== */
+.sx-dis{top:14px;bottom:58px;left:12px;right:auto;flex-direction:column;flex-wrap:wrap;align-content:flex-start;gap:4px 6px;overflow:hidden}
+.sx-mac .sx-dis{left:auto;right:14px;top:40px;bottom:14px;flex-wrap:wrap-reverse}
+.sx-linux .sx-dis{left:70px;top:40px;bottom:14px}
+.sx-di{flex:none;width:92px;min-height:84px;box-sizing:border-box;display:flex;flex-direction:column;align-items:center;gap:4px}
+.sx-di .sx-dic{display:grid;place-items:center}
+.sx-di em,.sx-di{overflow-wrap:anywhere}
+.sx-di em{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;max-width:100%}
+.sx-smf .sx-pwr{width:auto;padding:0 12px;display:inline-flex;align-items:center;gap:8px;font:600 12px 'Segoe UI',Inter,sans-serif}
+.sx-smf .sx-pwr:hover{color:#fff}
+.sx-pw{display:none!important}
+.sx-sd{width:8px;height:100%;margin-left:6px;border:0;border-left:1px solid rgba(255,255,255,.18);background:transparent;cursor:pointer}
+.sx-sd:hover{background:rgba(255,255,255,.18)}
+.sx-light .sx-sd{border-left-color:rgba(15,23,42,.2)}.sx-light .sx-sd:hover{background:rgba(15,23,42,.12)}
+.sx-peek .sx-w,.sx-peek .sx-vw{opacity:0!important;visibility:hidden!important;pointer-events:none}
+.sx-screen.sx-peek .sx-w.show{animation:none}
+.sx-win .sx-br{right:0}.sx-win .sx-br .sx-clk{margin-right:2px}
+.sx-di{height:100px;min-height:0;justify-content:flex-start}
+
+/* ===== v9: شريط الجهاز اتشال + صفحة Account في الإعدادات ===== */
+.sx.sx-page .sx-head,.pc-top-back{display:none!important}
+.sx-sn{width:150px;flex:none;padding:12px 8px;display:flex;flex-direction:column;gap:4px;background:#17171b;border-right:1px solid rgba(255,255,255,.06)}
+.sx-sn button{display:flex;align-items:center;gap:9px;padding:9px 10px;border:0;border-radius:8px;background:transparent;color:#cbd5e1;font:600 12.5px 'Segoe UI',Inter,sans-serif;cursor:pointer;text-align:left;transition:background .15s}
+.sx-sn button:hover{background:rgba(255,255,255,.08)}.sx-sn button.on{background:rgba(76,194,255,.16);color:#7dd3fc}
+.sx-sb[data-tab=acc] .sx-sl,.sx-sb[data-tab=acc] .sx-sg{display:none}
+.sx-sb:not([data-tab=acc]) .sx-ac{display:none}
+.sx-ac{flex:1;min-width:0;padding:22px;overflow:auto;display:flex;flex-direction:column;gap:16px;color:#e5e7eb;animation:tbIn .3s both}
+.ac-hero{display:flex;align-items:center;gap:16px}
+.ac-av{width:88px;height:88px;border-radius:50%;padding:3px;background:linear-gradient(135deg,#38bdf8,#7c3aed);flex:none;box-shadow:0 12px 26px -10px rgba(56,189,248,.6)}
+.ac-av img,.ac-av b{width:100%;height:100%;border-radius:50%;object-fit:cover;display:grid;place-items:center;background:#0f172a;color:#fff;font-size:34px}
+.ac-hero h2{margin:0;font:700 20px 'Segoe UI',Inter,sans-serif;direction:auto}.ac-hero small{color:#94a3b8;font-size:12.5px;direction:ltr;display:block}
+.ac-card{border-radius:12px;background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.07);overflow:hidden}
+.ac-r{display:flex;align-items:center;gap:12px;padding:11px 14px;font-size:13px}.ac-r+.ac-r{border-top:1px solid rgba(255,255,255,.06)}
+.ac-r i{width:18px;color:#7dd3fc;text-align:center}.ac-r span{width:84px;color:#94a3b8}.ac-r b{font-weight:600;min-width:0;overflow-wrap:anywhere;direction:auto}
+.ac-btns{display:flex;flex-wrap:wrap;gap:8px}
+.ac-btns button{display:inline-flex;align-items:center;gap:8px;padding:9px 14px;border:0;border-radius:9px;background:rgba(255,255,255,.1);color:#e5e7eb;font:600 12.5px 'Segoe UI',Inter,sans-serif;cursor:pointer;transition:background .15s,transform .1s}
+.ac-btns button:hover{background:rgba(255,255,255,.18)}.ac-btns button:active{transform:scale(.97)}
+.ac-btns .ac-out{background:rgba(229,72,77,.18);color:#fca5a5}.ac-btns .ac-out:hover{background:#e5484d;color:#fff}
+.sx-light .sx-sn{background:#eef0f4;border-right-color:rgba(15,23,42,.08)}.sx-light .sx-sn button{color:#374151}.sx-light .sx-sn button:hover{background:rgba(15,23,42,.07)}.sx-light .sx-sn button.on{background:rgba(37,99,235,.12);color:#1d4ed8}
+.sx-light .sx-ac{color:#111827}.sx-light .ac-card{background:#f8fafc;border-color:#e5e7eb}.sx-light .ac-r+.ac-r{border-color:#e5e7eb}.sx-light .ac-r span,.sx-light .ac-hero small{color:#6b7280}
+.sx-light .ac-btns button{background:#e5e7eb;color:#111827}.sx-light .ac-btns button:hover{background:#d1d5db}.sx-light .ac-btns .ac-out{background:#fee2e2;color:#b91c1c}
+@media (max-width:640px){.sx-sn{width:56px}.sx-sn button{font-size:0;justify-content:center}.sx-sn button i{font-size:15px}}
+.ac-card,.ac-hero,.ac-btns{flex:none}.sx-set{height:470px}
