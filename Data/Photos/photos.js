@@ -16,7 +16,7 @@
     const COMMONS_CACHE_TTL = 12 * 60 * 60 * 1000;
     const PIXABAY_PER_PAGE = 100;
     const COMMONS_PER_PAGE = 50;
-    const PIXABAY_MAX_PAGES = 5; // Pixabay itself stops at 500 results per query; Wikimedia Commons keeps the feed going after that
+    const PIXABAY_MAX_PAGES = 5; 
     const $ = selector => root.querySelector(selector);
     const downloadPage = document.getElementById('page-photos-download');
     const $$ = (selector, scope = document) => Array.from(scope.querySelectorAll(selector));
@@ -126,7 +126,6 @@
             return arabicTerms[normalized] || arabicTerms[normalized.replace(/^ال/, '')] || word;
         }).join(' ').slice(0, 100);
     }
-    /* ---------- relevance: the search must return what was typed, not loosely related photos ---------- */
     const STOP_TOKENS = new Set(['the','and','of','in','on','a','an','for','with','famous','people','person','photo','photos','picture','pictures','image','images']);
     function searchTokens() {
         return normalize(toSearchQuery(searchInput.value))
@@ -600,7 +599,7 @@
         }
         render();
         setLoadingMore(false);
-        // A strict search can leave a batch nearly empty; keep pulling the next pages so the screen fills with real matches.
+        
         if (tokens.length && uniqueNew.length < 6 && hasMore && depth < 4 && !errors.length && activeView === 'all') {
             return loadResults({ append: true, depth: depth + 1 });
         }
@@ -619,7 +618,6 @@
             savedItems.splice(index, 1);
             toast('اتشالت الصورة من المحفوظات');
         } else {
-            // Save a compact record so a large Favorites list does not exhaust localStorage.
             const compact = {
                 id: photo.id, source: photo.source, title: photo.title, category: photo.category,
                 categoryLabel: photo.categoryLabel, thumb: photo.thumb, image: photo.image,
