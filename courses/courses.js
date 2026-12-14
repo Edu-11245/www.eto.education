@@ -1,3 +1,4 @@
+/* بناء صفحات المواد بيتأجل لحد ما المتصفح يفضى (أو لحد أول فتح لصفحة ناقصة) عشان الموقع يفتح بسرعة */
 window.EtoDeferred = window.EtoDeferred || (function () {
   var q = [], done = false, started = false;
   function flush() {
@@ -12,45 +13,50 @@ window.EtoDeferred = window.EtoDeferred || (function () {
   return { add: function (f) { if (done) f(); else q.push(f); }, flush: flush, pending: function () { return !done; } };
 })();
 
+/* بيانات الكليات متاحة بدري (بدون ما نبني الصفحات) عشان صفحة Your Pc وصفحة التسجيل يقروها */
+window.ETO_FACULTIES = [
+  {
+    id: 'sci-cnu',
+    name: 'كلية العلوم',
+    uni: 'جامعة القاهرة الأهلية',
+    icon: 'fa-atom',
+    color: '#2563eb', color2: '#1e3a8a',
+    term: 'الفصل الدراسي الأول 2026/2027',
+    years: [
+      {
+        id: 'y1', label: 'السنة الأولى', program: 'السنة الدراسية الأولى',
+        subjects: [
+          { code: 'ZOO101', en: 'Zoology',          ar: 'علم الحيوان',        icon: 'fa-frog',      color: '#16a34a', color2: '#14532d', day: 'السبت' },
+          { code: 'MAT101', en: 'Mathematics',      ar: 'الرياضيات',          icon: 'fa-infinity',  color: '#2563eb', color2: '#1e3a8a', day: 'الأحد' },
+          { code: 'GEO101', en: 'Geology',          ar: 'الجيولوجيا',         icon: 'fa-mountain',  color: '#b45309', color2: '#78350f', day: 'الاثنين' },
+          { code: 'URC101', en: 'Critical Thinking',ar: 'التفكير النقدي',     icon: 'fa-lightbulb', color: '#d97706', color2: '#92400e', day: 'الاثنين' },
+          { code: 'PHY101', en: 'Physics',          ar: 'الفيزياء',           icon: 'fa-atom',      color: '#7c3aed', color2: '#4c1d95', day: 'الأربعاء' },
+          { code: 'CHE101', en: 'Chemistry',        ar: 'الكيمياء',           icon: 'fa-flask',     color: '#e11d48', color2: '#881337', day: 'الخميس' }
+        ]
+      },
+      {
+        id: 'y2', label: 'السنة الثانية', program: 'الفيزياء الحيوية الطبية',
+        subjects: [
+          { code: 'MAT211', en: 'Biostatistics',      ar: 'الإحصاء الحيوي',            icon: 'fa-chart-line', color: '#2563eb', color2: '#1e3a8a', day: 'السبت' },
+          { code: 'BPH213', en: 'Radiobiology',       ar: 'البيولوجيا الإشعاعية',      icon: 'fa-radiation',  color: '#ca8a04', color2: '#713f12', day: 'السبت' },
+          { code: 'PHY219', en: 'Electromagnetism',   ar: 'الكهرومغناطيسية',           icon: 'fa-magnet',     color: '#dc2626', color2: '#7f1d1d', day: 'الأحد' },
+          { code: 'BPH221', en: 'Laser in Medicine',  ar: 'الليزر في الطب',            icon: 'fa-bullseye',   color: '#e11d48', color2: '#881337', day: 'الأحد' },
+          { code: 'PHY217', en: 'Quantum Mechanics',  ar: 'ميكانيكا الكم',             icon: 'fa-wave-square',color: '#7c3aed', color2: '#4c1d95', day: 'الأحد' },
+          { code: 'ANT215', en: 'Human Anatomy',      ar: 'تشريح الإنسان',             icon: 'fa-bone',       color: '#0d9488', color2: '#134e4a', day: 'الثلاثاء' },
+          { code: 'URC201', en: 'Business',           ar: 'الأعمال',                   icon: 'fa-briefcase',  color: '#475569', color2: '#1e293b', day: 'الثلاثاء' },
+          { code: 'BPH223', en: 'Medical Biophysics (Lab)', ar: 'الفيزياء الحيوية الطبية (عملي)', icon: 'fa-microscope', color: '#0891b2', color2: '#164e63', day: 'الخميس' }
+        ]
+      }
+    ]
+  }
+];;
+
 window.EtoDeferred.add(function () {
   'use strict';
 
-  var FACULTIES = [
-    {
-      id: 'sci-cnu',
-      name: 'كلية العلوم',
-      uni: 'جامعة القاهرة الأهلية',
-      icon: 'fa-atom',
-      color: '#2563eb', color2: '#1e3a8a',
-      term: 'الفصل الدراسي الأول 2026/2027',
-      years: [
-        {
-          id: 'y1', label: 'السنة الأولى', program: 'السنة الدراسية الأولى',
-          subjects: [
-            { code: 'ZOO101', en: 'Zoology',          ar: 'علم الحيوان',        icon: 'fa-frog',      color: '#16a34a', color2: '#14532d', day: 'السبت' },
-            { code: 'MAT101', en: 'Mathematics',      ar: 'الرياضيات',          icon: 'fa-infinity',  color: '#2563eb', color2: '#1e3a8a', day: 'الأحد' },
-            { code: 'GEO101', en: 'Geology',          ar: 'الجيولوجيا',         icon: 'fa-mountain',  color: '#b45309', color2: '#78350f', day: 'الاثنين' },
-            { code: 'URC101', en: 'Critical Thinking',ar: 'التفكير النقدي',     icon: 'fa-lightbulb', color: '#d97706', color2: '#92400e', day: 'الاثنين' },
-            { code: 'PHY101', en: 'Physics',          ar: 'الفيزياء',           icon: 'fa-atom',      color: '#7c3aed', color2: '#4c1d95', day: 'الأربعاء' },
-            { code: 'CHE101', en: 'Chemistry',        ar: 'الكيمياء',           icon: 'fa-flask',     color: '#e11d48', color2: '#881337', day: 'الخميس' }
-          ]
-        },
-        {
-          id: 'y2', label: 'السنة الثانية', program: 'الفيزياء الحيوية الطبية',
-          subjects: [
-            { code: 'MAT211', en: 'Biostatistics',      ar: 'الإحصاء الحيوي',            icon: 'fa-chart-line', color: '#2563eb', color2: '#1e3a8a', day: 'السبت' },
-            { code: 'BPH213', en: 'Radiobiology',       ar: 'البيولوجيا الإشعاعية',      icon: 'fa-radiation',  color: '#ca8a04', color2: '#713f12', day: 'السبت' },
-            { code: 'PHY219', en: 'Electromagnetism',   ar: 'الكهرومغناطيسية',           icon: 'fa-magnet',     color: '#dc2626', color2: '#7f1d1d', day: 'الأحد' },
-            { code: 'BPH221', en: 'Laser in Medicine',  ar: 'الليزر في الطب',            icon: 'fa-bullseye',   color: '#e11d48', color2: '#881337', day: 'الأحد' },
-            { code: 'PHY217', en: 'Quantum Mechanics',  ar: 'ميكانيكا الكم',             icon: 'fa-wave-square',color: '#7c3aed', color2: '#4c1d95', day: 'الأحد' },
-            { code: 'ANT215', en: 'Human Anatomy',      ar: 'تشريح الإنسان',             icon: 'fa-bone',       color: '#0d9488', color2: '#134e4a', day: 'الثلاثاء' },
-            { code: 'URC201', en: 'Business',           ar: 'الأعمال',                   icon: 'fa-briefcase',  color: '#475569', color2: '#1e293b', day: 'الثلاثاء' },
-            { code: 'BPH223', en: 'Medical Biophysics (Lab)', ar: 'الفيزياء الحيوية الطبية (عملي)', icon: 'fa-microscope', color: '#0891b2', color2: '#164e63', day: 'الخميس' }
-          ]
-        }
-      ]
-    }
-  ];
+  var FACULTIES = window.ETO_FACULTIES;
+
+  /* ---------- أدوات صغيرة ---------- */
   var main = document.querySelector('main');
   if (!main) return;
   var backBtn = document.getElementById('back-to-home-btn');
@@ -60,6 +66,11 @@ window.EtoDeferred.add(function () {
       return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c];
     });
   }
+
+  /* ---------- أسماء الملفات من Google Drive أوتوماتيك ----------
+     - لو حطيت DRIVE_API_KEY، اسم كل ملف بيتسحب من درايف زي ما هو، وبيتخزن في المتصفح.
+     - من غير مفتاح: بيستخدم title اللي في content.js (لو موجود) كاسم احتياطي.
+     - STRIP_EXT = true بيشيل .pdf / .pptx من آخر الاسم. */
   var DRIVE_API_KEY = 'AIzaSyAW-1NjuH9vEf9eB0a_TM8kJEaGOiC86gc';
   var STRIP_EXT = false;
   var NAME_CACHE_KEY = 'eto_drive_names_v1';
@@ -449,6 +460,8 @@ window.EtoDeferred.add(function () {
       window.scrollTo({ top: 0, behavior: 'auto' });
     }
   });
+
+  /* ---------- عارض الملفات: صفحة كاملة لكل ملف (بدل المودال) ---------- */
   var VBTN = 'flex-none rounded-xl bg-gray-100 dark:bg-slate-800 text-slate-700 dark:text-slate-200 hover:bg-gray-200 dark:hover:bg-slate-700 flex items-center justify-center';
   function mkFrame(sec) { var t = sec.querySelector('template[data-frame]'); if (t) { var f = t.content.firstElementChild; t.replaceWith(f); return f; } return sec.querySelector('iframe'); }
   var viewKeys = {}, viewCount = {};
