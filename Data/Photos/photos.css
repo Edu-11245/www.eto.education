@@ -1,7 +1,3 @@
-/* =========================================================
-   ETO Photos — clean neutral gallery (v5)
-   Path: Data/Photos/photos.css
-   ========================================================= */
 .photos-page, .photos-download-page {
     --ph-bg: #ffffff; --ph-surface: #f3f4f6; --ph-surface-2: #e5e7eb; --ph-ink: #111827; --ph-mute: #6b7280;
     --ph-line: #e5e7eb; --ph-btn: #111827; --ph-btn-ink: #ffffff;
@@ -17,8 +13,6 @@ body.dark .photos-page, body.dark .photos-download-page {
 }
 .photos-page *, .photos-page *::before, .photos-page *::after { box-sizing: border-box; }
 .photos-shell { max-width: 1560px; margin: 0 auto; }
-
-/* ---------- Header + search ---------- */
 .photos-hero {
     text-align: center; border-radius: 28px; background: var(--ph-surface);
     padding: clamp(30px, 5vw, 60px) clamp(16px, 4vw, 40px) clamp(26px, 4vw, 44px);
@@ -40,8 +34,6 @@ body.dark .photos-page, body.dark .photos-download-page {
 .photos-search-wrap input:placeholder-shown ~ button { display: none; }
 .photos-hero-foot { margin-top: 16px; display: flex; justify-content: center; color: var(--ph-mute); font-size: 12px; font-weight: 700; }
 .photos-hero-foot b { color: var(--ph-ink); font-weight: 900; }
-
-/* ---------- Tabs + categories ---------- */
 .photos-toolbar, .photos-view-tabs, .photos-results-line, .photos-lightbox-topbar, .photos-lightbox-actions { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
 .photos-toolbar { margin: 22px 2px 12px; justify-content: flex-start; }
 .photos-view-tabs { justify-content: flex-start; gap: 2px; padding: 4px; border-radius: 12px; background: var(--ph-surface); }
@@ -64,8 +56,6 @@ body.dark .photos-view-tab.active { background: var(--ph-surface-2); }
 .photos-results-line strong { font-size: 19px; font-weight: 900; }
 .photos-results-line span { color: var(--ph-mute); font-size: 12px; font-weight: 600; }
 .photos-results-line > span { white-space: nowrap; font-weight: 800; }
-
-/* ---------- Grid ---------- */
 .photos-grid { columns: 5 230px; column-gap: 14px; }
 .photos-card { position: relative; display: inline-block; width: 100%; margin: 0 0 14px; break-inside: avoid; vertical-align: top; border-radius: 12px; overflow: hidden; background: var(--ph-surface); isolation: isolate; }
 .photos-card-visual { position: relative; overflow: hidden; background: var(--ph-surface-2); }
@@ -74,7 +64,6 @@ body.dark .photos-view-tab.active { background: var(--ph-surface-2); }
 .photos-image-fallback { display: none; min-height: 200px; background: var(--ph-surface-2); }
 .photos-card-visual.is-failed .photos-image-fallback { display: block; }
 .photos-card-visual.is-failed .photos-card-image { display: none; }
-
 .photos-card-overlay { position: absolute; z-index: 2; inset: 0 0 auto 0; display: flex; justify-content: flex-end; padding: 10px; opacity: 0; transition: opacity .18s ease; pointer-events: none; }
 .photos-card-overlay .photos-card-action[data-photo-download] { display: none; }
 .photos-card-overlay .photos-card-action { pointer-events: auto; }
@@ -95,8 +84,6 @@ body.dark .photos-view-tab.active { background: var(--ph-surface-2); }
 .photos-card-download { flex: 0 0 auto; display: grid; place-items: center; width: 36px; height: 36px; border: 0; border-radius: 10px; background: #fff; color: #111827; cursor: pointer; box-shadow: 0 2px 8px rgba(0,0,0,.3); transition: transform .15s; }
 .photos-card-download:hover { transform: scale(1.06); }
 @media (hover: none) { .photos-card-overlay, .photos-card-bottom { opacity: 1; } .photos-card-bottom { padding-top: 32px; } }
-
-/* ---------- States ---------- */
 .photos-empty { text-align: center; padding: 70px 16px; border-radius: 20px; background: var(--ph-surface); }
 .photos-empty h3 { margin: 0 0 8px; font-size: 19px; font-weight: 900; }
 .photos-empty p { color: var(--ph-mute); font-size: 13px; }
@@ -109,8 +96,6 @@ body.dark .photos-status.is-error { background: #3a1d27; color: #fecaca; }
 .photos-load-more:disabled { opacity: .55; cursor: wait; }
 .photos-source-link { color: var(--ph-ink); text-decoration: underline; font-weight: 800; }
 .photos-footer-note { margin: 36px 0 6px; text-align: center; color: var(--ph-mute); font-size: 11px; font-weight: 600; line-height: 2; }
-
-/* ---------- Lightbox ---------- */
 .photos-lightbox { position: fixed; z-index: 10050; inset: 0; display: grid; place-items: center; padding: 20px; }
 .photos-lightbox.hidden { display: none; }
 .photos-lightbox-backdrop { position: absolute; inset: 0; border: 0; background: rgba(0,0,0,.78); cursor: zoom-out; }
@@ -134,8 +119,6 @@ body.dark .photos-status.is-error { background: #3a1d27; color: #fecaca; }
 .photos-save-main, .photos-share-main { color: var(--ph-ink); background: var(--ph-surface); }
 .photos-share-main { width: 44px; padding: 0 !important; }
 .photos-source-note { margin-top: 24px; padding-top: 14px; border-top: 1px solid var(--ph-line); font-size: 11px !important; }
-
-/* ---------- Responsive ---------- */
 @media (max-width: 1100px) { .photos-grid { columns: 4 200px; } }
 @media (max-width: 900px) { .photos-grid { columns: 3 170px; } }
 @media (max-width: 760px) {
@@ -160,8 +143,6 @@ body.dark .photos-status.is-error { background: #3a1d27; color: #fecaca; }
     .photos-lightbox-info h2 { font-size: 19px; }
 }
 @media (max-width: 370px) { .photos-grid { columns: 2 120px; column-gap: 6px; } .photos-card { margin-bottom: 6px; } }
-
-/* ===== Full download settings page ===== */
 .photos-download-page {
     min-height: calc(100vh - 76px);
     padding: 28px clamp(12px, 3vw, 42px) 60px;
@@ -401,8 +382,6 @@ body.dark .photos-download-rights p { color: #b7c4d6; }
     .photos-download-panel { padding: 17px; border-radius: 17px; }
     .photos-download-meta { grid-template-columns: 1fr; gap: 6px; }
 }
-
-/* ---------- Download page: match the neutral palette ---------- */
 .photos-download-page { background: var(--ph-bg); }
 .photos-download-button { background: var(--ph-btn) !important; color: var(--ph-btn-ink) !important; box-shadow: none !important; }
 .photos-download-original { background: var(--ph-surface) !important; color: var(--ph-ink) !important; }
